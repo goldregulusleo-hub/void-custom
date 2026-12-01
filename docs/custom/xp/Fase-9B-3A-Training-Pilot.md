@@ -38,15 +38,15 @@ El piloto satisface el alcance de 9B-3A:
 
 ## 3. Baseline y protección Git
 
-| Elemento | Valor confirmado |
-|---|---|
-| Rama de trabajo | `feature/xp-origin-training-pilot` |
-| Commit inicial | `9aff342414cc9593022ed369d608747ddaaba297` |
-| Mensaje inicial | `Merge pull request #5 from goldregulusleo-hub/feature/custom-xp-policy` |
-| Política previa | `ad3535f661225a701c8887c26f39ec853b06a1de` — `feat(game): add configurable custom XP policy` |
-| Referencia del motor | Void 2.12.0 |
-| Estado inicial | Limpio |
-| Commit de entrega | Commit local único descendiente del baseline, con asunto `feat(game): classify woodcutting and fishing XP as training` |
+|       Elemento       |                                                    Valor confirmado                                                    |
+|----------------------|------------------------------------------------------------------------------------------------------------------------|
+| Rama de trabajo      | `feature/xp-origin-training-pilot`                                                                                     |
+| Commit inicial       | `9aff342414cc9593022ed369d608747ddaaba297`                                                                             |
+| Mensaje inicial      | `Merge pull request #5 from goldregulusleo-hub/feature/custom-xp-policy`                                               |
+| Política previa      | `ad3535f661225a701c8887c26f39ec853b06a1de` — `feat(game): add configurable custom XP policy`                           |
+| Referencia del motor | Void 2.12.0                                                                                                            |
+| Estado inicial       | Limpio                                                                                                                 |
+| Commit de entrega    | Commit local único descendiente del baseline, con asunto `feat(game): classify woodcutting and fishing XP as training` |
 
 El hash del commit de entrega se informa externamente junto con el cierre de la fase; no se incrusta en el propio archivo versionado porque el contenido participa en el cálculo de ese mismo hash.
 
@@ -56,15 +56,15 @@ No se modificaron ramas estables, tags, remotos o protecciones. No se realizó p
 
 ### 4.1 Contrato central ya existente
 
-| Ruta | Símbolo | Evidencia relevante |
-|---|---|---|
-| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/XpOrigin.kt` | `enum class XpOrigin` | Declara `TRAINING`, `COMBAT`, `QUEST`, `LAMP`, `EVENT`, `ASSISTANCE` y `UNKNOWN`. |
-| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/Experience.kt` | `Experience.add(skill, experience, origin)` | Omite la política para `UNKNOWN`; para origen explícito llama a `ExperienceModifiers.modify`, después aplica décimas, multiplicador del jugador y `world.experienceRate`, y finalmente trunca con `toInt()`. |
-| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/Experience.kt` | `Player.exp(skill, experience, origin)` | Sobrecarga/extensión utilizada por el piloto. La versión de dos argumentos sigue resolviendo a `UNKNOWN`. |
-| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/ExperienceModifier.kt` | `ExperienceModifier`, `ExperienceModifiers` | Contrato y registro de modificadores ya implementados en 9B-1. |
-| `game/src/main/kotlin/content/custom/xp/CustomXpConfig.kt` | `CustomXpConfig`, `CustomXpSnapshot.factor` | Master switch, switch/factor por origen, factor por habilidad, validación `0.01..100.0` e identidad segura. |
-| `game/src/main/kotlin/content/custom/xp/CustomXpPolicy.kt` | `CustomXpPolicy.modify` | Multiplica la base por el factor compuesto y revierte a la base si el resultado no es positivo o finito. |
-| `game/src/main/resources/game.properties` | `custom.xp.*` | Defaults OFF; `training.factor`, `woodcutting` y `fishing` permanecen en `1.0`. |
+|                                                    Ruta                                                    |                   Símbolo                   |                                                                                             Evidencia relevante                                                                                              |
+|------------------------------------------------------------------------------------------------------------|---------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/XpOrigin.kt`           | `enum class XpOrigin`                       | Declara `TRAINING`, `COMBAT`, `QUEST`, `LAMP`, `EVENT`, `ASSISTANCE` y `UNKNOWN`.                                                                                                                            |
+| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/Experience.kt`         | `Experience.add(skill, experience, origin)` | Omite la política para `UNKNOWN`; para origen explícito llama a `ExperienceModifiers.modify`, después aplica décimas, multiplicador del jugador y `world.experienceRate`, y finalmente trunca con `toInt()`. |
+| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/Experience.kt`         | `Player.exp(skill, experience, origin)`     | Sobrecarga/extensión utilizada por el piloto. La versión de dos argumentos sigue resolviendo a `UNKNOWN`.                                                                                                    |
+| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/ExperienceModifier.kt` | `ExperienceModifier`, `ExperienceModifiers` | Contrato y registro de modificadores ya implementados en 9B-1.                                                                                                                                               |
+| `game/src/main/kotlin/content/custom/xp/CustomXpConfig.kt`                                                 | `CustomXpConfig`, `CustomXpSnapshot.factor` | Master switch, switch/factor por origen, factor por habilidad, validación `0.01..100.0` e identidad segura.                                                                                                  |
+| `game/src/main/kotlin/content/custom/xp/CustomXpPolicy.kt`                                                 | `CustomXpPolicy.modify`                     | Multiplica la base por el factor compuesto y revierte a la base si el resultado no es positivo o finito.                                                                                                     |
+| `game/src/main/resources/game.properties`                                                                  | `custom.xp.*`                               | Defaults OFF; `training.factor`, `woodcutting` y `fishing` permanecen en `1.0`.                                                                                                                              |
 
 ### 4.2 Woodcutting
 
@@ -109,27 +109,27 @@ El manifiesto de `docs/custom/xp/Fase-9A-2-Arquitectura-XP-Por-Origen.md` ya cla
 
 ### 5.1 Producción
 
-| Ruta | Cambio |
-|---|---|
+|                              Ruta                               |                                      Cambio                                      |
+|-----------------------------------------------------------------|----------------------------------------------------------------------------------|
 | `game/src/main/kotlin/content/skill/woodcutting/Woodcutting.kt` | Importa `XpOrigin` y añade `XpOrigin.TRAINING` al único award normal del script. |
-| `game/src/main/kotlin/content/skill/fishing/Fishing.kt` | Importa `XpOrigin` y añade `XpOrigin.TRAINING` al único award normal del script. |
+| `game/src/main/kotlin/content/skill/fishing/Fishing.kt`         | Importa `XpOrigin` y añade `XpOrigin.TRAINING` al único award normal del script. |
 
 No se alteraron fórmulas, constantes, TOML, probabilidades, requisitos, animaciones, temporización, consumo, drops o lógica de agotamiento.
 
 ### 5.2 Pruebas
 
-| Ruta | Cambio |
-|---|---|
+|                              Ruta                               |                       Cambio                        |
+|-----------------------------------------------------------------|-----------------------------------------------------|
 | `game/src/test/kotlin/content/custom/xp/TrainingXpPilotTest.kt` | Nueva suite de integración del piloto con 13 casos. |
 
 La suite usa las interacciones reales de mundo de las dos habilidades: un objeto `tree` con `bronze_hatchet`, y el NPC `fishing_spot_lure_bait_lumbridge` con `fly_fishing_rod` y `feather`. No simula la concesión principal del piloto mediante una llamada directa, salvo los casos deliberados que demuestran identidad de `UNKNOWN` y call sites no clasificados.
 
 ### 5.3 Documentación
 
-| Ruta | Seguimiento Git |
-|---|---|
-| `docs/custom/xp/Fase-9B-3A-Training-Pilot.md` | Versionada. |
-| `build/reports/Fase-9B-3A-Training-Pilot.md` | Copia operativa ignorada por la regla `.gitignore:49` (`/build/`). |
+|                     Ruta                      |                          Seguimiento Git                           |
+|-----------------------------------------------|--------------------------------------------------------------------|
+| `docs/custom/xp/Fase-9B-3A-Training-Pilot.md` | Versionada.                                                        |
+| `build/reports/Fase-9B-3A-Training-Pilot.md`  | Copia operativa ignorada por la regla `.gitignore:49` (`/build/`). |
 
 ## 6. Flujo funcional resultante
 
@@ -155,18 +155,18 @@ Las acciones que no alcanzan la rama de éxito no llaman a `Player.exp`. Las lla
 
 La representación interna guarda décimas de XP; por ello 25.0 XP se comprueba como `250` y 50.0 XP como `500` mediante `Experience.direct`.
 
-| Escenario | Configuración relevante | Resultado esperado y observado |
-|---|---|---|
-| Defaults/master OFF | Sin configuración custom activa | Tronco: 25.0 XP (`250`); trucha: 50.0 XP (`500`). |
-| TRAINING OFF | Master ON, factores presentes, categoría OFF | Identidad: `250` y `500`. |
-| Woodcutting custom | TRAINING `2.0`, Woodcutting `3.0` | `25 × 2 × 3 = 150` XP (`1500`). |
-| Fishing custom | TRAINING `2.0`, Fishing `4.0` | `50 × 2 × 4 = 400` XP (`4000`). |
-| Decimales | TRAINING `1.5`, Woodcutting `0.33` | `25 × 1.5 × 0.33 = 12.375`; truncamiento interno: `123`, es decir 12.3 XP. |
-| Bonus y mundo | Base 25, TRAINING `2`, skill `3`, Bonus `2`, mundo `2` | `25 × 2 × 3 × 2 × 2 = 600` XP (`6000`). |
-| Factores inválidos | TRAINING `NaN`, Woodcutting `0` | Ambos vuelven a identidad; 25.0 XP (`250`). |
-| Fallo Woodcutting | Sin hacha | 0 XP, 0 logs, árbol intacto. |
-| Fallo Fishing | Sin aparejo | 0 XP, 0 truchas, 100 plumas intactas. |
-| `UNKNOWN`/no migrado | Llamadas de dos argumentos, `UNKNOWN`, Mining no migrado | Identidad aun con la política TRAINING activa. |
+|      Escenario       |                 Configuración relevante                  |                       Resultado esperado y observado                       |
+|----------------------|----------------------------------------------------------|----------------------------------------------------------------------------|
+| Defaults/master OFF  | Sin configuración custom activa                          | Tronco: 25.0 XP (`250`); trucha: 50.0 XP (`500`).                          |
+| TRAINING OFF         | Master ON, factores presentes, categoría OFF             | Identidad: `250` y `500`.                                                  |
+| Woodcutting custom   | TRAINING `2.0`, Woodcutting `3.0`                        | `25 × 2 × 3 = 150` XP (`1500`).                                            |
+| Fishing custom       | TRAINING `2.0`, Fishing `4.0`                            | `50 × 2 × 4 = 400` XP (`4000`).                                            |
+| Decimales            | TRAINING `1.5`, Woodcutting `0.33`                       | `25 × 1.5 × 0.33 = 12.375`; truncamiento interno: `123`, es decir 12.3 XP. |
+| Bonus y mundo        | Base 25, TRAINING `2`, skill `3`, Bonus `2`, mundo `2`   | `25 × 2 × 3 × 2 × 2 = 600` XP (`6000`).                                    |
+| Factores inválidos   | TRAINING `NaN`, Woodcutting `0`                          | Ambos vuelven a identidad; 25.0 XP (`250`).                                |
+| Fallo Woodcutting    | Sin hacha                                                | 0 XP, 0 logs, árbol intacto.                                               |
+| Fallo Fishing        | Sin aparejo                                              | 0 XP, 0 truchas, 100 plumas intactas.                                      |
+| `UNKNOWN`/no migrado | Llamadas de dos argumentos, `UNKNOWN`, Mining no migrado | Identidad aun con la política TRAINING activa.                             |
 
 También se verificó que el corte entrega exactamente un log y agota el árbol normal, que la pesca entrega exactamente una trucha y consume exactamente una pluma, y que un award clasificado exitoso llama una sola vez a `Skills.exp`.
 
@@ -208,12 +208,12 @@ Comando:
 
 Resultado confirmado:
 
-| Métrica | Valor |
-|---|---:|
-| Tests | 63 |
-| Fallos | 0 |
-| Errores | 0 |
-| Omitidos | 0 |
+|            Métrica             |           Valor |
+|--------------------------------|----------------:|
+| Tests                          |              63 |
+| Fallos                         |               0 |
+| Errores                        |               0 |
+| Omitidos                       |               0 |
 | Casos de `TrainingXpPilotTest` | 13/13 aprobados |
 
 Una primera ejecución focalizada completó visualmente todos los casos como `PASSED`, pero Gradle terminó con `NoSuchFileException` sobre `game/build/test-results/test/binary/in-progress-results-generic.bin`. No hubo una aserción fallida y esa ejecución no reemplazó los XML anteriores. Para eliminar cualquier ambigüedad, se repitió con `--no-daemon` y `:game:cleanTest`; la repetición produjo XML nuevos y finalizó `BUILD SUCCESSFUL`. Los conteos anteriores provienen exclusivamente de esa repetición válida.
@@ -228,11 +228,11 @@ Comando:
 
 Resultado: `BUILD SUCCESSFUL`.
 
-| Módulo/control | Tests | Fallos | Errores | Omitidos | Estado |
-|---|---:|---:|---:|---:|---|
-| `:game:spotlessCheck` | — | — | — | — | Aprobado |
-| `:engine:test` | 1.444 | 0 | 0 | 3 | Aprobado; reejecutado completamente con `--rerun-tasks` |
-| `:game:test` | 4.728 | 0 | 0 | 1 | Aprobado |
+|    Módulo/control     | Tests | Fallos | Errores | Omitidos |                         Estado                          |
+|-----------------------|------:|-------:|--------:|---------:|---------------------------------------------------------|
+| `:game:spotlessCheck` |     — |      — |       — |        — | Aprobado                                                |
+| `:engine:test`        | 1.444 |      0 |       0 |        3 | Aprobado; reejecutado completamente con `--rerun-tasks` |
+| `:game:test`          | 4.728 |      0 |       0 |        1 | Aprobado                                                |
 
 La base de `game` tenía 4.715 casos; los 13 casos nuevos explican el total de 4.728.
 
@@ -245,23 +245,23 @@ Advertencias no bloqueantes observadas:
 
 ## 9. Matriz de aceptación
 
-| Criterio | Evidencia | Estado |
-|---|---|---|
-| Clasificar Woodcutting normal como TRAINING | `Woodcutting.chopDown` usa la sobrecarga de tres argumentos | Cumplido |
-| Clasificar Fishing normal como TRAINING | `Fishing.fish` usa la sobrecarga de tres argumentos | Cumplido |
-| Custom XP OFF preserva XP oficial | Casos base 25.0/50.0 XP | Cumplido |
-| Factores distintos por skill | 3.0 Woodcutting y 4.0 Fishing bajo la misma categoría | Cumplido |
-| Switch master y switch TRAINING independientes | Dos casos de identidad separados | Cumplido |
-| Decimales/truncamiento | 12.375 calculado, 12.3 almacenado | Cumplido |
-| Un award/evento por éxito | `verify(exactly = 1)` sobre `Skills.exp` | Cumplido |
-| Fallo sin XP | Sin hacha y sin aparejo | Cumplido |
-| Inventario/recursos intactos | Log/stump y trucha/pluma comprobados | Cumplido |
-| `UNKNOWN` permanece identidad | Awards directos de dos argumentos y explícito UNKNOWN | Cumplido |
-| Inválidos son seguros | `NaN` y `0` vuelven a 1.0 | Cumplido |
-| Composición Bonus/mundo | Resultado `6000` interno | Cumplido |
-| Lifecycle de política | Cobertura previa `CustomXpScriptTest` incluida en selección focalizada | Cumplido |
-| Persistencia sin cambios | Ningún archivo de save/schema/serialización fue modificado | Cumplido |
-| Sin regresiones | Suites focalizada, engine y game limpias | Cumplido |
+|                    Criterio                    |                               Evidencia                                |  Estado  |
+|------------------------------------------------|------------------------------------------------------------------------|----------|
+| Clasificar Woodcutting normal como TRAINING    | `Woodcutting.chopDown` usa la sobrecarga de tres argumentos            | Cumplido |
+| Clasificar Fishing normal como TRAINING        | `Fishing.fish` usa la sobrecarga de tres argumentos                    | Cumplido |
+| Custom XP OFF preserva XP oficial              | Casos base 25.0/50.0 XP                                                | Cumplido |
+| Factores distintos por skill                   | 3.0 Woodcutting y 4.0 Fishing bajo la misma categoría                  | Cumplido |
+| Switch master y switch TRAINING independientes | Dos casos de identidad separados                                       | Cumplido |
+| Decimales/truncamiento                         | 12.375 calculado, 12.3 almacenado                                      | Cumplido |
+| Un award/evento por éxito                      | `verify(exactly = 1)` sobre `Skills.exp`                               | Cumplido |
+| Fallo sin XP                                   | Sin hacha y sin aparejo                                                | Cumplido |
+| Inventario/recursos intactos                   | Log/stump y trucha/pluma comprobados                                   | Cumplido |
+| `UNKNOWN` permanece identidad                  | Awards directos de dos argumentos y explícito UNKNOWN                  | Cumplido |
+| Inválidos son seguros                          | `NaN` y `0` vuelven a 1.0                                              | Cumplido |
+| Composición Bonus/mundo                        | Resultado `6000` interno                                               | Cumplido |
+| Lifecycle de política                          | Cobertura previa `CustomXpScriptTest` incluida en selección focalizada | Cumplido |
+| Persistencia sin cambios                       | Ningún archivo de save/schema/serialización fue modificado             | Cumplido |
+| Sin regresiones                                | Suites focalizada, engine y game limpias                               | Cumplido |
 
 ## 10. Persistencia y compatibilidad
 
@@ -279,28 +279,28 @@ La persistencia específica de personajes no fue manipulada manualmente. La conf
 
 La búsqueda de awards de Woodcutting/Fishing confirmó otras rutas que continúan con la sobrecarga de dos argumentos y, por tanto, `UNKNOWN`:
 
-| Ruta | Naturaleza | Decisión |
-|---|---|---|
-| `game/src/main/kotlin/content/activity/evil_tree/EvilTree.kt` | XP de árbol/raíces de evento | No clasificar en un piloto de entrenamiento normal. |
-| `game/src/main/kotlin/content/area/wilderness/abyss/AbyssObstacles.kt` | Recompensa por obstáculo | Requiere decisión semántica separada. |
-| `game/src/main/kotlin/content/skill/summoning/Forager.kt` | XP concedida por familiar | No es pesca manual normal. |
+|                                         Ruta                                         |          Naturaleza           |                         Decisión                         |
+|--------------------------------------------------------------------------------------|-------------------------------|----------------------------------------------------------|
+| `game/src/main/kotlin/content/activity/evil_tree/EvilTree.kt`                        | XP de árbol/raíces de evento  | No clasificar en un piloto de entrenamiento normal.      |
+| `game/src/main/kotlin/content/area/wilderness/abyss/AbyssObstacles.kt`               | Recompensa por obstáculo      | Requiere decisión semántica separada.                    |
+| `game/src/main/kotlin/content/skill/summoning/Forager.kt`                            | XP concedida por familiar     | No es pesca manual normal.                               |
 | `game/src/main/kotlin/content/area/morytania/braindeath_island/CaptainBraindeath.kt` | Recompensa de contenido/quest | No clasificar como entrenamiento sin auditoría de quest. |
-| `game/src/main/kotlin/content/area/kharidian_desert/DesertHeat.kt` | Recompensa contextual | No es Woodcutting normal. |
+| `game/src/main/kotlin/content/area/kharidian_desert/DesertHeat.kt`                   | Recompensa contextual         | No es Woodcutting normal.                                |
 
 También permanecen fuera de alcance todos los demás call sites catalogados en 9A-2, incluyendo otras habilidades, combate, quests, lamps, eventos y Assistance.
 
 ## 12. Riesgos, incertidumbres y mitigaciones
 
-| Riesgo/incertidumbre | Evaluación | Mitigación o decisión |
-|---|---|---|
-| Confundir XP relacionada con una skill con entrenamiento normal | Alto impacto semántico | El piloto sólo migra los dos scripts canónicos de recolección. |
-| Doble multiplicación | Bajo tras pruebas | Se comprueban valores exactos y una sola llamada a `Skills.exp`. |
-| Alterar recursos o tiempos al insertar la clasificación | Bajo | Sólo cambia el tercer argumento; pruebas verifican inventario, bait y agotamiento. |
-| Truncamiento con factores decimales | Controlado | Caso 12.375 -> 12.3 confirma el comportamiento original. |
-| Bonus XP/tasa mundial en orden incorrecto | Controlado | Caso integrado confirma política custom antes de ambos multiplicadores. |
-| Estado global del registro en pruebas | Controlado | Cada caso registra un snapshot local y restaura una política OFF en `@BeforeEach`/`@AfterEach`. |
-| Primer cierre Gradle sin binario temporal | Infraestructura, no código | Repetición limpia y aislada aprobada; sólo esa ejecución se usa como evidencia. |
-| Persistencia end-to-end no reejecutada manualmente | Bajo | No hay cambios en save/schema; se conserva el flujo de `Experience.set` y pasan suites completas. |
+|                      Riesgo/incertidumbre                       |         Evaluación         |                                       Mitigación o decisión                                       |
+|-----------------------------------------------------------------|----------------------------|---------------------------------------------------------------------------------------------------|
+| Confundir XP relacionada con una skill con entrenamiento normal | Alto impacto semántico     | El piloto sólo migra los dos scripts canónicos de recolección.                                    |
+| Doble multiplicación                                            | Bajo tras pruebas          | Se comprueban valores exactos y una sola llamada a `Skills.exp`.                                  |
+| Alterar recursos o tiempos al insertar la clasificación         | Bajo                       | Sólo cambia el tercer argumento; pruebas verifican inventario, bait y agotamiento.                |
+| Truncamiento con factores decimales                             | Controlado                 | Caso 12.375 -> 12.3 confirma el comportamiento original.                                          |
+| Bonus XP/tasa mundial en orden incorrecto                       | Controlado                 | Caso integrado confirma política custom antes de ambos multiplicadores.                           |
+| Estado global del registro en pruebas                           | Controlado                 | Cada caso registra un snapshot local y restaura una política OFF en `@BeforeEach`/`@AfterEach`.   |
+| Primer cierre Gradle sin binario temporal                       | Infraestructura, no código | Repetición limpia y aislada aprobada; sólo esa ejecución se usa como evidencia.                   |
+| Persistencia end-to-end no reejecutada manualmente              | Bajo                       | No hay cambios en save/schema; se conserva el flujo de `Experience.set` y pasan suites completas. |
 
 ## 13. Notas Kotlin para lectores C#/.NET
 

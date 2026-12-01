@@ -48,14 +48,14 @@ La cobertura es completa para llamadas Kotlin estáticas visibles a `exp`/`Exper
 
 ### Precondiciones verificadas
 
-| Comprobación | Resultado |
-|---|---|
-| Rama | `stable/2.12.0` |
-| `HEAD` | `8eab928e435d8657443cb26d71e43b33aee67314` |
-| `custom-v0.3.0^{}` | `8eab928e435d8657443cb26d71e43b33aee67314` |
-| Estado antes de auditar | Limpio |
-| Informe 9A previo | Presente en `build/reports/Fase-9A-Arquitectura-Modular-Void-Custom-XP.md` |
-| Informe 9A-2 | Ignorado por `.gitignore:49`, regla `/build/` |
+|      Comprobación       |                                 Resultado                                  |
+|-------------------------|----------------------------------------------------------------------------|
+| Rama                    | `stable/2.12.0`                                                            |
+| `HEAD`                  | `8eab928e435d8657443cb26d71e43b33aee67314`                                 |
+| `custom-v0.3.0^{}`      | `8eab928e435d8657443cb26d71e43b33aee67314`                                 |
+| Estado antes de auditar | Limpio                                                                     |
+| Informe 9A previo       | Presente en `build/reports/Fase-9A-Arquitectura-Modular-Void-Custom-XP.md` |
+| Informe 9A-2            | Ignorado por `.gitignore:49`, regla `/build/`                              |
 
 ### Postcondición
 
@@ -95,13 +95,13 @@ Evidencias:
 
 `Experience.set` no es una ganancia: fija un total. Los siete usos de producción excluidos son:
 
-| Ruta | Línea | Uso |
-|---|---:|---|
-| `game/src/main/kotlin/content/quest/QuestCommands.kt` | 110 | Preparación administrativa de quest. |
-| `game/src/main/kotlin/content/bot/behaviour/condition/Condition.kt` | 389 | Ajuste de nivel de bot. |
-| `game/src/main/kotlin/content/bot/BotCommands.kt` | 466 | Comando de bot. |
-| `game/src/main/kotlin/content/entity/player/command/SkillCommands.kt` | 63,75,118 | Comandos/reset de skill. |
-| `game/src/main/kotlin/content/area/misthalin/tutorial_island/TutorialRestrictions.kt` | 33 | Cap/restauración de tutorial. |
+|                                         Ruta                                          |     Línea |                 Uso                  |
+|---------------------------------------------------------------------------------------|----------:|--------------------------------------|
+| `game/src/main/kotlin/content/quest/QuestCommands.kt`                                 |       110 | Preparación administrativa de quest. |
+| `game/src/main/kotlin/content/bot/behaviour/condition/Condition.kt`                   |       389 | Ajuste de nivel de bot.              |
+| `game/src/main/kotlin/content/bot/BotCommands.kt`                                     |       466 | Comando de bot.                      |
+| `game/src/main/kotlin/content/entity/player/command/SkillCommands.kt`                 | 63,75,118 | Comandos/reset de skill.             |
+| `game/src/main/kotlin/content/area/misthalin/tutorial_island/TutorialRestrictions.kt` |        33 | Cap/restauración de tutorial.        |
 
 También quedan fuera el write interno `Experience.kt:34`, la lectura de save `PlayerSave.kt:278` y la copia al save `PlayerSave.kt:483`.
 
@@ -138,34 +138,34 @@ Se buscaron llamadas de producción a `exp(` con receptor explícito o implícit
 
 ### 4.2 Métricas finales
 
-| Origen propuesto | Call sites | Confianza | Migración |
-|---|---:|---|---|
-| `TRAINING` | 219 | Alta | Explícita o mediante helper de skill probado. |
-| `COMBAT` | 4 | Alta | Un cambio en `CombatExperience.grant` cubre combate normal/familiar; tres rutas directas. |
-| `QUEST` | 45 | Alta | Recompensa fija/culminación, no cualquier acción situada en un quest. |
-| `LAMP` | 9 | Alta | Consumible/effigy/book o reward selector equivalente. |
-| `EVENT` | 25 | Alta bajo la taxonomía propuesta | Actividad, minijuego, reward periódico/canjeable. |
-| `ASSISTANCE` | 1 | Alta | Reaward en `RequestAssist`. |
-| `UNKNOWN` | 5 | Ambigua por diseño | No custom hasta decisión/más contexto. |
-| **Total** | **308** | **303 alta / 5 ambigua** | — |
+| Origen propuesto | Call sites |            Confianza             |                                         Migración                                         |
+|------------------|-----------:|----------------------------------|-------------------------------------------------------------------------------------------|
+| `TRAINING`       |        219 | Alta                             | Explícita o mediante helper de skill probado.                                             |
+| `COMBAT`         |          4 | Alta                             | Un cambio en `CombatExperience.grant` cubre combate normal/familiar; tres rutas directas. |
+| `QUEST`          |         45 | Alta                             | Recompensa fija/culminación, no cualquier acción situada en un quest.                     |
+| `LAMP`           |          9 | Alta                             | Consumible/effigy/book o reward selector equivalente.                                     |
+| `EVENT`          |         25 | Alta bajo la taxonomía propuesta | Actividad, minijuego, reward periódico/canjeable.                                         |
+| `ASSISTANCE`     |          1 | Alta                             | Reaward en `RequestAssist`.                                                               |
+| `UNKNOWN`        |          5 | Ambigua por diseño               | No custom hasta decisión/más contexto.                                                    |
+| **Total**        |    **308** | **303 alta / 5 ambigua**         | —                                                                                         |
 
 ### 4.3 Inventario por familia y camino
 
-| Origen | Skill/familia y clase/método | Evidencia | Camino a `add` | Riesgo/prioridad |
-|---|---|---|---|---|
-| TRAINING | Skills rutinarias: Agility 53, Construction 12, Cooking 3, Crafting 6, Farming 7, Firemaking 1, Fishing 1, Fletching 4, Herblore 1, Hunter 12, Magic 34, Mining 1, Prayer 4, Runecrafting 3, Smithing 7, Summoning 6, Thieving 3, Woodcutting 1. | Rutas `game/src/main/kotlin/content/skill/...`; ejemplos: `Woodcutting.kt:95`, `Fishing.kt:138`, `Mining.kt:125`, `Cooking.kt:143`. | llamada directa `exp` -> helper -> `Experience.add` | P1 por volumen; migrar por subpaquete y prueba de cobertura. |
-| TRAINING | Magic no combat: teleports, alchemy, lunar/utilidad. | `engine/.../Teleport.kt:172`; `content/skill/magic/book/...` (34 calls) | directo | P1; no confundir teletransporte con COMBAT. |
-| TRAINING | Prayer por huesos/ofrendas y utilidades. | `BoneBurying.kt:33`, `BoneOffering.kt:40`, `Ectofuntus.kt:54`, `SpiritShieldBlessing.kt:39` | directo | P1. |
-| TRAINING | Agility/acciones de área y quest-specific que pagan por cada acción, no como recompensa final. | `EaglesEyries.kt:37,49,60`, `LegendsQuest.kt:66`, shortcuts listados en el apéndice. | directo | P2; regla semántica debe quedar documentada. |
-| COMBAT | Attack, Strength, Defence, Constitution, Ranged, Magic; estilo controlado; familiar. `CombatExperience.grant`. | `game/src/main/kotlin/content/entity/player/combat/CombatExperience.kt:93` | todos los handlers de esa clase -> `grant` -> `player.exp` | P0: un solo cambio cubre el fan-out probado. |
-| COMBAT | XP Slayer por muerte válida. | `game/src/main/kotlin/content/entity/death/NPCDeath.kt:217` | muerte -> `player.exp(Slayer, ...)` | P0; probar último kill/task. |
-| COMBAT | Slayer bosses y Ghast Prayer ligada a kill. | `DesertSlayerBosses.kt:18`, `Ghast.kt:81` | directo | P1. |
-| QUEST | Recompensas finales/fijas, incluida Sheep Shearer. | `FredTheFarmer.kt:312`; 45 calls detalladas abajo/apéndice. | directo | P1; flag QUEST OFF conserva reward oficial. |
-| LAMP | Antique lamps, random-event lamp/book, effigies y selectores equivalentes. | `AntiqueLamp.kt:16`; `AncientEffigies.kt:40,53,88`; `RandomEventGift.kt:74`; `SurpriseExam.kt:78` | directo tras selección de skill | P1; textos muestran base. |
-| EVENT | Evil Tree, Shooting Star, minijuegos, Penguin, Tears semanal, Wise Old Man, Slayer points. | `EvilTree.kt:382,548,580,665`; `Larry.kt:124`; `Juna.kt:344`; `SlayerRewards.kt:37` | directo | P1; flags OFF por default. |
-| ASSISTANCE | Reaward al asistente. | `RequestAssist.kt:81` | bloqueada -> handler -> `player.exp` | P0 por riesgo de doble factor/cap. |
-| UNKNOWN | Dungeoneering híbrido. | `DungeonComplete.kt:317`, `ResourceDungeons.kt:50`, `DaemonheimRewards.kt:59,112` | directo | P1: decidir TRAINING vs EVENT; mientras tanto identidad. |
-| UNKNOWN | Helper data-driven de recetas. | `ItemOnItems.kt:137`; definitions `*.recipes.toml` por `game.properties:657` | receta -> `replaceItems` -> `player.exp` | P0: una misma ruta sirve skills, Sorceress's Garden y una receta de quest; requiere origen en definición/contexto. |
+|   Origen   |                                                                                                           Skill/familia y clase/método                                                                                                           |                                                              Evidencia                                                              |                       Camino a `add`                       |                                                  Riesgo/prioridad                                                  |
+|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
+| TRAINING   | Skills rutinarias: Agility 53, Construction 12, Cooking 3, Crafting 6, Farming 7, Firemaking 1, Fishing 1, Fletching 4, Herblore 1, Hunter 12, Magic 34, Mining 1, Prayer 4, Runecrafting 3, Smithing 7, Summoning 6, Thieving 3, Woodcutting 1. | Rutas `game/src/main/kotlin/content/skill/...`; ejemplos: `Woodcutting.kt:95`, `Fishing.kt:138`, `Mining.kt:125`, `Cooking.kt:143`. | llamada directa `exp` -> helper -> `Experience.add`        | P1 por volumen; migrar por subpaquete y prueba de cobertura.                                                       |
+| TRAINING   | Magic no combat: teleports, alchemy, lunar/utilidad.                                                                                                                                                                                             | `engine/.../Teleport.kt:172`; `content/skill/magic/book/...` (34 calls)                                                             | directo                                                    | P1; no confundir teletransporte con COMBAT.                                                                        |
+| TRAINING   | Prayer por huesos/ofrendas y utilidades.                                                                                                                                                                                                         | `BoneBurying.kt:33`, `BoneOffering.kt:40`, `Ectofuntus.kt:54`, `SpiritShieldBlessing.kt:39`                                         | directo                                                    | P1.                                                                                                                |
+| TRAINING   | Agility/acciones de área y quest-specific que pagan por cada acción, no como recompensa final.                                                                                                                                                   | `EaglesEyries.kt:37,49,60`, `LegendsQuest.kt:66`, shortcuts listados en el apéndice.                                                | directo                                                    | P2; regla semántica debe quedar documentada.                                                                       |
+| COMBAT     | Attack, Strength, Defence, Constitution, Ranged, Magic; estilo controlado; familiar. `CombatExperience.grant`.                                                                                                                                   | `game/src/main/kotlin/content/entity/player/combat/CombatExperience.kt:93`                                                          | todos los handlers de esa clase -> `grant` -> `player.exp` | P0: un solo cambio cubre el fan-out probado.                                                                       |
+| COMBAT     | XP Slayer por muerte válida.                                                                                                                                                                                                                     | `game/src/main/kotlin/content/entity/death/NPCDeath.kt:217`                                                                         | muerte -> `player.exp(Slayer, ...)`                        | P0; probar último kill/task.                                                                                       |
+| COMBAT     | Slayer bosses y Ghast Prayer ligada a kill.                                                                                                                                                                                                      | `DesertSlayerBosses.kt:18`, `Ghast.kt:81`                                                                                           | directo                                                    | P1.                                                                                                                |
+| QUEST      | Recompensas finales/fijas, incluida Sheep Shearer.                                                                                                                                                                                               | `FredTheFarmer.kt:312`; 45 calls detalladas abajo/apéndice.                                                                         | directo                                                    | P1; flag QUEST OFF conserva reward oficial.                                                                        |
+| LAMP       | Antique lamps, random-event lamp/book, effigies y selectores equivalentes.                                                                                                                                                                       | `AntiqueLamp.kt:16`; `AncientEffigies.kt:40,53,88`; `RandomEventGift.kt:74`; `SurpriseExam.kt:78`                                   | directo tras selección de skill                            | P1; textos muestran base.                                                                                          |
+| EVENT      | Evil Tree, Shooting Star, minijuegos, Penguin, Tears semanal, Wise Old Man, Slayer points.                                                                                                                                                       | `EvilTree.kt:382,548,580,665`; `Larry.kt:124`; `Juna.kt:344`; `SlayerRewards.kt:37`                                                 | directo                                                    | P1; flags OFF por default.                                                                                         |
+| ASSISTANCE | Reaward al asistente.                                                                                                                                                                                                                            | `RequestAssist.kt:81`                                                                                                               | bloqueada -> handler -> `player.exp`                       | P0 por riesgo de doble factor/cap.                                                                                 |
+| UNKNOWN    | Dungeoneering híbrido.                                                                                                                                                                                                                           | `DungeonComplete.kt:317`, `ResourceDungeons.kt:50`, `DaemonheimRewards.kt:59,112`                                                   | directo                                                    | P1: decidir TRAINING vs EVENT; mientras tanto identidad.                                                           |
+| UNKNOWN    | Helper data-driven de recetas.                                                                                                                                                                                                                   | `ItemOnItems.kt:137`; definitions `*.recipes.toml` por `game.properties:657`                                                        | receta -> `replaceItems` -> `player.exp`                   | P0: una misma ruta sirve skills, Sorceress's Garden y una receta de quest; requiere origen en definición/contexto. |
 
 ### 4.4 Recompensas QUEST clasificadas
 
@@ -201,19 +201,19 @@ Además de Sheep Shearer, las 45 concesiones QUEST quedan trazadas en:
 
 ## 5. Casos híbridos y política `UNKNOWN`
 
-| Caso | Opciones razonables | Recomendación inicial |
-|---|---|---|
-| Magic de combate vs teletransporte/utilidad | COMBAT para daño; TRAINING para casting utilitario. | Clasificar en el helper combat y en cada spell no combat. |
-| Prayer por huesos vs Prayer por kill de Ghast | TRAINING vs COMBAT. | Mantener distinción por efecto real. |
-| Summoning crafting/scroll/utilidad vs familiar que ataca | TRAINING vs COMBAT. | Familiar ofensivo ya pasa por `CombatExperience.grant`; utilidades siguen TRAINING. |
-| Slayer XP por kill vs compra de XP | COMBAT vs EVENT. | `NPCDeath` COMBAT; `SlayerRewards` EVENT. El factor de skill Slayer se compone en ambos. |
-| Dungeoneering completion/discovery/token exchange | Puede entenderse como TRAINING o EVENT. | `UNKNOWN` hasta decisión del propietario. |
-| Mage Training Arena y otros minijuegos | EVENT aunque entrenen una skill. | EVENT en la taxonomía propuesta; flag OFF por default reduce riesgo. |
-| Tears of Guthix | Reward semanal EVENT; reward de completar quest QUEST. | Separación por líneas `Juna.kt:344` y `:245`. |
-| Penguin reward que abre selector de skill | LAMP por UI o EVENT por causa. | EVENT: se clasifica por causa del award, no por widget usado. |
-| Quest-specific action XP | QUEST o TRAINING. | Si paga por la acción repetible/skill, TRAINING (`EaglesEyries`, `LegendsQuest`); si es reward de progreso/completar, QUEST. |
-| `ItemOnItems` | Las definiciones incluyen skills, minijuego y quest. | `UNKNOWN` hasta que `ItemOnItemDefinition` o el llamador proporcione origen explícito. |
-| Assistance | Origen original o ASSISTANCE. | Categoría independiente y una sola aplicación custom al receptor final. |
+|                           Caso                           |                  Opciones razonables                   |                                                    Recomendación inicial                                                     |
+|----------------------------------------------------------|--------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------|
+| Magic de combate vs teletransporte/utilidad              | COMBAT para daño; TRAINING para casting utilitario.    | Clasificar en el helper combat y en cada spell no combat.                                                                    |
+| Prayer por huesos vs Prayer por kill de Ghast            | TRAINING vs COMBAT.                                    | Mantener distinción por efecto real.                                                                                         |
+| Summoning crafting/scroll/utilidad vs familiar que ataca | TRAINING vs COMBAT.                                    | Familiar ofensivo ya pasa por `CombatExperience.grant`; utilidades siguen TRAINING.                                          |
+| Slayer XP por kill vs compra de XP                       | COMBAT vs EVENT.                                       | `NPCDeath` COMBAT; `SlayerRewards` EVENT. El factor de skill Slayer se compone en ambos.                                     |
+| Dungeoneering completion/discovery/token exchange        | Puede entenderse como TRAINING o EVENT.                | `UNKNOWN` hasta decisión del propietario.                                                                                    |
+| Mage Training Arena y otros minijuegos                   | EVENT aunque entrenen una skill.                       | EVENT en la taxonomía propuesta; flag OFF por default reduce riesgo.                                                         |
+| Tears of Guthix                                          | Reward semanal EVENT; reward de completar quest QUEST. | Separación por líneas `Juna.kt:344` y `:245`.                                                                                |
+| Penguin reward que abre selector de skill                | LAMP por UI o EVENT por causa.                         | EVENT: se clasifica por causa del award, no por widget usado.                                                                |
+| Quest-specific action XP                                 | QUEST o TRAINING.                                      | Si paga por la acción repetible/skill, TRAINING (`EaglesEyries`, `LegendsQuest`); si es reward de progreso/completar, QUEST. |
+| `ItemOnItems`                                            | Las definiciones incluyen skills, minijuego y quest.   | `UNKNOWN` hasta que `ItemOnItemDefinition` o el llamador proporcione origen explícito.                                       |
+| Assistance                                               | Origen original o ASSISTANCE.                          | Categoría independiente y una sola aplicación custom al receptor final.                                                      |
 
 Regla segura: `UNKNOWN` nunca recibe factor custom, aunque aparezca una clave de configuración. Una nueva llamada que use el overload antiguo queda funcionalmente equivalente a Void y visible como deuda de migración.
 
@@ -365,20 +365,20 @@ OFF debe conservar la expresión oficial sin reordenar sus operaciones. ON aplic
 
 Supuestos salvo indicación: `world.experienceRate=1`, Bonus XP `1`, Attack `1.5`, Woodcutting `2.0`.
 
-| Caso | Base | Config source | Resultado custom |
-|---|---:|---|---:|
-| Master OFF, Attack TRAINING | 10 | cualquier factor | 10 |
-| TRAINING ON 2x, Attack 1.5x | 10 | `2 * 1.5` | 30 |
-| TRAINING ON 2x, Woodcutting 2x | 25 | `2 * 2` | 100 |
-| COMBAT ON 1.5x, Slayer 2x | 100 | `1.5 * 2` | 300 |
-| Caso anterior + Bonus 2.7 + world 2 | 100 | `1.5 * 2 * 2.7 * 2` | 1,620 |
-| QUEST OFF, Sheep Shearer Crafting factor 2x | 150 | source OFF | 150 |
-| QUEST ON 1.2x, Crafting 2x | 150 | `1.2 * 2` | 360 |
-| LAMP OFF, lamp de 500 | 500 | source OFF | 500 |
-| EVENT ON 1.5x, Mining 2x | 25 | `1.5 * 2` | 75 |
-| ASSISTANCE OFF, skill 2x | 10 | source OFF | comportamiento oficial del reaward |
-| ASSISTANCE ON 1.25x, skill 2x | 10 | `1.25 * 2` | 25 antes de capas oficiales del flujo |
-| UNKNOWN, cualquier flag | 10 | ignorado | 10 |
+|                    Caso                     | Base |    Config source    |                      Resultado custom |
+|---------------------------------------------|-----:|---------------------|--------------------------------------:|
+| Master OFF, Attack TRAINING                 |   10 | cualquier factor    |                                    10 |
+| TRAINING ON 2x, Attack 1.5x                 |   10 | `2 * 1.5`           |                                    30 |
+| TRAINING ON 2x, Woodcutting 2x              |   25 | `2 * 2`             |                                   100 |
+| COMBAT ON 1.5x, Slayer 2x                   |  100 | `1.5 * 2`           |                                   300 |
+| Caso anterior + Bonus 2.7 + world 2         |  100 | `1.5 * 2 * 2.7 * 2` |                                 1,620 |
+| QUEST OFF, Sheep Shearer Crafting factor 2x |  150 | source OFF          |                                   150 |
+| QUEST ON 1.2x, Crafting 2x                  |  150 | `1.2 * 2`           |                                   360 |
+| LAMP OFF, lamp de 500                       |  500 | source OFF          |                                   500 |
+| EVENT ON 1.5x, Mining 2x                    |   25 | `1.5 * 2`           |                                    75 |
+| ASSISTANCE OFF, skill 2x                    |   10 | source OFF          |    comportamiento oficial del reaward |
+| ASSISTANCE ON 1.25x, skill 2x               |   10 | `1.25 * 2`          | 25 antes de capas oficiales del flujo |
+| UNKNOWN, cualquier flag                     |   10 | ignorado            |                                    10 |
 
 ### Textos, logs y acumulados
 
@@ -422,31 +422,31 @@ Conceptos para C#/.NET:
 
 ## 9. Matriz de pruebas y aceptación
 
-| Prueba | Nivel/base existente | Expectativa | Severidad |
-|---|---|---|---|
-| Identidad sin registro | Unit, `ExperienceTableTest` | Mismos enteros, truncamiento y evento que 2.12.0. | P0 |
-| Master ausente/false/inválido | Unit + WorldTest | Todo origen equivale a upstream. | P0 |
-| Source OFF con skill configurada | Unit + WorldTest | QUEST/LAMP/EVENT no cambian. | P0 |
-| UNKNOWN | Unit | Siempre identidad; warning/cobertura, nunca inferencia. | P0 |
-| Source × skill | Unit | Fórmula y precedencia exactas para dos skills. | P0 |
-| world rate + Bonus XP + custom | `ExperienceTableTest`, `BonusExperienceWorldTest` | Cada capa una vez; contador Bonus coherente. | P0 |
-| Un award/un evento | MockK/WorldTest | Un `Skills.exp`, un level-up, un update cliente. | P0 |
-| Bloqueo y Assistance | `RequestAssistTest` | Primer tramo sin custom; receptor usa ASSISTANCE una vez; cap preservado. | P0 |
-| Combat/controlado | `CombatTest` | Attack/Strength/Defence reciben COMBAT y su skill factor; Constitución separada. | P0 |
-| Familiar | WorldTest + tests familiar | Dueño recibe COMBAT una vez. | P1 |
-| Slayer último kill | `SlayerTaskTest`/WorldTest | XP Slayer COMBAT, task termina una vez. | P0 |
-| Sheep Shearer QUEST OFF/ON | `SheepShearerTest:176-202` | 150 base con OFF; multiplicada sólo con QUEST ON; estado/reward únicos. | P0 |
-| Lamps/effigies | `AntiqueLampTest`, `AncientEffigiesTest`, `RandomEventGiftTest` | LAMP OFF conserva base; ON aplica una vez. | P1 |
-| EVENT | WorldTest de Evil Tree/Shooting Star/minijuego | Sólo EVENT ON modifica. | P1 |
-| `Experience.set` | Unit | Comandos/tutorial/load no pasan por custom. | P0 |
-| Máximo, cero y negativo | `ExperienceTableTest` | Semántica upstream intacta. | P0 |
-| Save/reload | WorldTest con temp | Persiste XP efectiva, no origin/snapshot; cero saves reales. | P0 |
-| Registro/clear | ScriptTest/WorldTest | Sin duplicados entre mundos/tests. | P0 |
-| Config inválida | Unit | Fallback 1.0, warning único, sin pérdida de XP. | P0 |
-| Cobertura de call sites | Test estático | Detecta overload antiguo, bypass de `add`, nuevo `set` y cambios de enum. | P1 |
-| Carga de scripts | WorldTest | Script custom descubierto bajo `content/custom`. | P1 |
-| Rendimiento | Unit/benchmark focalizado | Consulta O(1), sin asignación/parsing/log por award. | P1 |
-| Cliente rev. 634 | QA manual | XP drop, nivel y pestaña skills correctos. | P1 |
+|              Prueba              |                      Nivel/base existente                       |                                   Expectativa                                    | Severidad |
+|----------------------------------|-----------------------------------------------------------------|----------------------------------------------------------------------------------|-----------|
+| Identidad sin registro           | Unit, `ExperienceTableTest`                                     | Mismos enteros, truncamiento y evento que 2.12.0.                                | P0        |
+| Master ausente/false/inválido    | Unit + WorldTest                                                | Todo origen equivale a upstream.                                                 | P0        |
+| Source OFF con skill configurada | Unit + WorldTest                                                | QUEST/LAMP/EVENT no cambian.                                                     | P0        |
+| UNKNOWN                          | Unit                                                            | Siempre identidad; warning/cobertura, nunca inferencia.                          | P0        |
+| Source × skill                   | Unit                                                            | Fórmula y precedencia exactas para dos skills.                                   | P0        |
+| world rate + Bonus XP + custom   | `ExperienceTableTest`, `BonusExperienceWorldTest`               | Cada capa una vez; contador Bonus coherente.                                     | P0        |
+| Un award/un evento               | MockK/WorldTest                                                 | Un `Skills.exp`, un level-up, un update cliente.                                 | P0        |
+| Bloqueo y Assistance             | `RequestAssistTest`                                             | Primer tramo sin custom; receptor usa ASSISTANCE una vez; cap preservado.        | P0        |
+| Combat/controlado                | `CombatTest`                                                    | Attack/Strength/Defence reciben COMBAT y su skill factor; Constitución separada. | P0        |
+| Familiar                         | WorldTest + tests familiar                                      | Dueño recibe COMBAT una vez.                                                     | P1        |
+| Slayer último kill               | `SlayerTaskTest`/WorldTest                                      | XP Slayer COMBAT, task termina una vez.                                          | P0        |
+| Sheep Shearer QUEST OFF/ON       | `SheepShearerTest:176-202`                                      | 150 base con OFF; multiplicada sólo con QUEST ON; estado/reward únicos.          | P0        |
+| Lamps/effigies                   | `AntiqueLampTest`, `AncientEffigiesTest`, `RandomEventGiftTest` | LAMP OFF conserva base; ON aplica una vez.                                       | P1        |
+| EVENT                            | WorldTest de Evil Tree/Shooting Star/minijuego                  | Sólo EVENT ON modifica.                                                          | P1        |
+| `Experience.set`                 | Unit                                                            | Comandos/tutorial/load no pasan por custom.                                      | P0        |
+| Máximo, cero y negativo          | `ExperienceTableTest`                                           | Semántica upstream intacta.                                                      | P0        |
+| Save/reload                      | WorldTest con temp                                              | Persiste XP efectiva, no origin/snapshot; cero saves reales.                     | P0        |
+| Registro/clear                   | ScriptTest/WorldTest                                            | Sin duplicados entre mundos/tests.                                               | P0        |
+| Config inválida                  | Unit                                                            | Fallback 1.0, warning único, sin pérdida de XP.                                  | P0        |
+| Cobertura de call sites          | Test estático                                                   | Detecta overload antiguo, bypass de `add`, nuevo `set` y cambios de enum.        | P1        |
+| Carga de scripts                 | WorldTest                                                       | Script custom descubierto bajo `content/custom`.                                 | P1        |
+| Rendimiento                      | Unit/benchmark focalizado                                       | Consulta O(1), sin asignación/parsing/log por award.                             | P1        |
+| Cliente rev. 634                 | QA manual                                                       | XP drop, nivel y pestaña skills correctos.                                       | P1        |
 
 La prueba de cobertura recomendada debe mantener un manifiesto explícito de call sites pendientes `UNKNOWN`, no convertirlos automáticamente a TRAINING. Tras 9B-3 debe fallar ante una nueva llamada de dos argumentos salvo allowlist documentada.
 
@@ -500,16 +500,16 @@ Orden recomendado:
 
 ### Riesgos principales
 
-| Riesgo | Prioridad | Mitigación |
-|---|---:|---|
-| Conflicto upstream en `Experience.kt` | P0 | Una llamada central, PR aislado, test identidad. |
-| Doble factor en Assistance | P0 | Suprimir custom en tramo bloqueado y aplicar ASSISTANCE al receptor. |
-| Misclasificar rewards como TRAINING | P0 | UNKNOWN seguro y revisión semántica. |
-| 182 archivos generan conflictos | P1 | Lotes por dominio; wrappers sólo con fan-out real. |
-| ItemOnItems mezcla orígenes | P0 | UNKNOWN hasta contexto data-driven explícito. |
-| Hot reload inconsistente | P1 | Reinicio v1. |
-| Textos muestran base | P1 | Decisión de producto; no cambiar firma existente. |
-| Rollback no revierte XP histórica | P0 | Comunicar y auditar rollout. |
+|                Riesgo                 | Prioridad |                              Mitigación                              |
+|---------------------------------------|----------:|----------------------------------------------------------------------|
+| Conflicto upstream en `Experience.kt` |        P0 | Una llamada central, PR aislado, test identidad.                     |
+| Doble factor en Assistance            |        P0 | Suprimir custom en tramo bloqueado y aplicar ASSISTANCE al receptor. |
+| Misclasificar rewards como TRAINING   |        P0 | UNKNOWN seguro y revisión semántica.                                 |
+| 182 archivos generan conflictos       |        P1 | Lotes por dominio; wrappers sólo con fan-out real.                   |
+| ItemOnItems mezcla orígenes           |        P0 | UNKNOWN hasta contexto data-driven explícito.                        |
+| Hot reload inconsistente              |        P1 | Reinicio v1.                                                         |
+| Textos muestran base                  |        P1 | Decisión de producto; no cambiar firma existente.                    |
+| Rollback no revierte XP histórica     |        P0 | Comunicar y auditar rollout.                                         |
 
 ---
 
@@ -671,3 +671,4 @@ El resto de categorías está enumerado íntegramente en 4.4 y 4.5. Este manifie
 - `game/src/main/kotlin/content/skill/thieving/Stalls.kt:89`
 - `game/src/main/kotlin/content/skill/thieving/TrapChests.kt:92`
 - `game/src/main/kotlin/content/skill/woodcutting/Woodcutting.kt:95`
+
