@@ -8,6 +8,7 @@ import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.Teleport
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -63,6 +64,6 @@ class SlayerTower : Script {
     }
 
     fun land(player: Player, target: GameObject, option: String) {
-        player.exp(Skill.Agility, if (player["slayer_chain_success", true]) 3.0 else 6.0)
+        player.exp(Skill.Agility, if (player["slayer_chain_success", true]) 3.0 else 6.0, XpOrigin.TRAINING)
     }
 }

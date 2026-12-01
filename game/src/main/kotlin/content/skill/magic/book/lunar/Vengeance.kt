@@ -9,6 +9,7 @@ import world.gregs.voidps.engine.client.variable.start
 import world.gregs.voidps.engine.client.variable.stop
 import world.gregs.voidps.engine.data.definition.Rows
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.timer.epochSeconds
@@ -33,7 +34,7 @@ class Vengeance : Script {
             anim(spell)
             gfx(spell)
             sound(spell)
-            exp(Skill.Magic, row.int("xp") / 10.0)
+            exp(Skill.Magic, row.int("xp") / 10.0, XpOrigin.TRAINING)
             set("vengeance", true)
             start("vengeance_delay", row.int("delay_seconds"), epochSeconds())
         }

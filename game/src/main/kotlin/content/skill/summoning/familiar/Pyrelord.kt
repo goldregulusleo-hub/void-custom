@@ -19,6 +19,7 @@ import world.gregs.voidps.engine.entity.character.mode.move.canTravel
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.item.floor.FloorItems
@@ -115,7 +116,7 @@ class Pyrelord(val stepValidator: StepValidator) : Script {
             if (!FloorItems.remove(logs)) {
                 return@itemOnNPCOperate
             }
-            exp(Skill.Firemaking, row.int("xp") / 10.0 + 10)
+            exp(Skill.Firemaking, row.int("xp") / 10.0 + 10, XpOrigin.TRAINING)
             val colour = row.string("colour")
             val life = 100 + random.nextInt(100)
             GameObjects.add("fire_$colour", target.tile, shape = ObjectShape.CENTRE_PIECE_STRAIGHT, rotation = 0, ticks = life)

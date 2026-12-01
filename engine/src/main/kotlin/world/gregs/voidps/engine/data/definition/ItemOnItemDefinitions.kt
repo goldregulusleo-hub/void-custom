@@ -9,6 +9,7 @@ import world.gregs.config.ConfigReader
 import world.gregs.voidps.engine.client.ui.chat.toIntRange
 import world.gregs.voidps.engine.data.config.ItemOnItemDefinition
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.item.Item
 
@@ -40,6 +41,7 @@ class ItemOnItemDefinitions {
                     var skill: Skill? = null
                     var level = 1
                     var xp = 0.0
+                    var xpOrigin = XpOrigin.UNKNOWN
                     val requires = ObjectArrayList<Item>()
                     val oneOf = ObjectArrayList<Item>()
                     val remove = ObjectArrayList<Item>()
@@ -65,6 +67,7 @@ class ItemOnItemDefinitions {
                             "skill" -> skill = Skill.valueOf(string().toSentenceCase())
                             "level" -> level = int()
                             "xp" -> xp = double()
+                            "xp_origin" -> xpOrigin = XpOrigin.valueOf(string().uppercase())
                             "requires" -> itemList(requires)
                             "one" -> itemList(oneOf)
                             "remove" -> itemList(remove)
@@ -109,6 +112,7 @@ class ItemOnItemDefinitions {
                         question = question ?: "How many would you like to $type?",
                         maximum = maximum,
                         members = members,
+                        xpOrigin = xpOrigin,
                     )
                     requires.addAll(definition.one)
                     requires.addAll(definition.remove)

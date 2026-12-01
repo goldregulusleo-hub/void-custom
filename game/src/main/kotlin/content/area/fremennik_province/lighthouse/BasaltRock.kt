@@ -8,6 +8,7 @@ import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.clearRenderEmote
 import world.gregs.voidps.engine.entity.character.player.renderEmote
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.sound
@@ -55,7 +56,7 @@ class BasaltRock : Script {
             player.sound("jump", delay = 35)
             player.exactMoveDelay(opposite, startDelay = 47, delay = 59, direction = direction)
             if (exp) {
-                player.exp(Skill.Agility, 2.0)
+                player.exp(Skill.Agility, 2.0, XpOrigin.TRAINING)
             }
         } else {
             player.message("You slip on the slimy causeway.")
@@ -71,7 +72,7 @@ class BasaltRock : Script {
             player.walkOverDelay(fail.add(direction.inverse()))
             player.damage(random.nextInt(100))
             if (exp) {
-                player.exp(Skill.Agility, 0.5)
+                player.exp(Skill.Agility, 0.5, XpOrigin.TRAINING)
             }
         }
     }

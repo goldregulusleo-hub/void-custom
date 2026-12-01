@@ -25,6 +25,7 @@ import world.gregs.voidps.engine.entity.character.npc.NPCs
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.Players
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.hasMax
 import world.gregs.voidps.engine.entity.character.sound
@@ -367,7 +368,7 @@ class Summoning : Script {
             inventory.remove(option.item.id)
             levels.drain(Skill.Summoning, summonCost)
             set("summoning_special_points_remaining", 60)
-            exp(Skill.Summoning, summoningXp)
+            exp(Skill.Summoning, summoningXp, XpOrigin.TRAINING)
         }
 
         interfaceOption("Select left-click option", id = "summoning_orb:leftclick_options") {

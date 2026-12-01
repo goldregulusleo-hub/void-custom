@@ -19,6 +19,7 @@ import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.npc.NPCs
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.network.login.protocol.encode.npcDialogueHead
@@ -60,7 +61,7 @@ class NPCContact : Script {
             anim("lunar_cast_charge")
             gfx("npc_contact")
             sound("npc_contact")
-            exp(Skill.Magic, Tables.int("spells.npc_contact.xp") / 10.0)
+            exp(Skill.Magic, Tables.int("spells.npc_contact.xp") / 10.0, XpOrigin.TRAINING)
             delay(2)
             open("npc_contact")
         }

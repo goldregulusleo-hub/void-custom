@@ -13,6 +13,7 @@ import world.gregs.voidps.engine.entity.character.player.chat.cantReach
 import world.gregs.voidps.engine.entity.character.player.clearRenderEmote
 import world.gregs.voidps.engine.entity.character.player.renderEmote
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -42,7 +43,7 @@ class SteppingStones : Script {
                 anim("stepping_stone_step", delay = 30)
                 sound("jump", delay = 35)
                 exactMoveDelay(end, startDelay = 58, delay = 70, direction = direction)
-                exp(Skill.Agility, 3.0)
+                exp(Skill.Agility, 3.0, XpOrigin.TRAINING)
             } else {
                 message("You slip over on the slimy stone.", ChatType.Filter)
                 anim("rope_walk_fall_down")
@@ -137,7 +138,7 @@ class SteppingStones : Script {
         if (Level.success(levels.get(Skill.Agility), 51..252)) { // Unknown rate
             delay()
             message("You manage to make the jump.", ChatType.Filter)
-            exp(Skill.Agility, 3.0)
+            exp(Skill.Agility, 3.0, XpOrigin.TRAINING)
         } else {
             message("You slip and fall...", ChatType.Filter)
             anim("rope_walk_fall_${if (direction == Direction.SOUTH) "left" else "right"}")
@@ -157,7 +158,7 @@ class SteppingStones : Script {
             message("You get washed up on the side of the river, after being nearly half drowned.", ChatType.Filter)
             specialAttackEnergy = (specialAttackEnergy - 100).coerceAtLeast(0)
             damage(round(levels.get(Skill.Constitution) / 5.5).toInt())
-            exp(Skill.Agility, 1.0)
+            exp(Skill.Agility, 1.0, XpOrigin.TRAINING)
         }
     }
 
@@ -173,7 +174,7 @@ class SteppingStones : Script {
         if (Level.success(levels.get(Skill.Agility), 51..252)) { // Unknown rate
             exactMoveDelay(target.tile, startDelay = 58, delay = 70, direction = direction)
             message("You manage to make the jump.", ChatType.Filter)
-            exp(Skill.Agility, 3.0)
+            exp(Skill.Agility, 3.0, XpOrigin.TRAINING)
         } else {
             exactMoveDelay(target.tile, startDelay = 58, delay = 70, direction = direction)
             delay()
@@ -198,7 +199,7 @@ class SteppingStones : Script {
             }
             message("You get washed up on the side of the river, after being nearly half drowned", ChatType.Filter)
             damage(20)
-            exp(Skill.Agility, 1.0)
+            exp(Skill.Agility, 1.0, XpOrigin.TRAINING)
         }
     }
 }

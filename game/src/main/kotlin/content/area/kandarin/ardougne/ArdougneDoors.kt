@@ -6,6 +6,7 @@ import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -66,7 +67,7 @@ class ArdougneDoors : Script {
         if (Level.success(player.levels.get(Skill.Thieving), chance)) {
             player.message("You manage to pick the lock.", ChatType.Filter)
             val exp: Double = target.def.getOrNull("exp") ?: return false
-            player.exp(Skill.Thieving, exp)
+            player.exp(Skill.Thieving, exp, XpOrigin.TRAINING)
         } else {
             player.message("You fail to pick the lock.")
             return true

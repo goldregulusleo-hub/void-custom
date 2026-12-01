@@ -7,6 +7,7 @@ import world.gregs.voidps.engine.client.ui.chat.an
 import world.gregs.voidps.engine.data.definition.ItemDefinitions
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.hasMax
@@ -70,7 +71,7 @@ class SpiritShieldSigils : Script {
             }
             return
         }
-        exp(Skill.Smithing, 1800.0)
+        exp(Skill.Smithing, 1800.0, XpOrigin.TRAINING)
         item(shield, "You successfully attach the ${sigil.removeSuffix("_sigil")} sigil to the blessed spirit shield.")
     }
 

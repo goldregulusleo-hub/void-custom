@@ -2,6 +2,7 @@
 skill = "fletching"
 level = 11
 xp = 1.5
+xp_origin = "training"
 requires = ["chisel"]
 remove = ["opal"]
 add = [{ id = "opal_bolt_tips", amount = 12 }]
@@ -14,6 +15,7 @@ message = "You use your chisel to fletch small bolt tips."
 skill = "fletching"
 level = 26
 xp = 2.0
+xp_origin = "training"
 requires = ["chisel"]
 remove = ["jade"]
 add = [{ id = "jade_bolt_tips", amount = 12 }]
@@ -26,6 +28,7 @@ message = "You use your chisel to fletch small bolt tips."
 skill = "fletching"
 level = 41
 xp = 3.2
+xp_origin = "training"
 requires = ["chisel"]
 remove = ["oyster_pearl"]
 add = [{ id = "pearl_bolt_tips", amount = 6 }]
@@ -38,6 +41,7 @@ message = "You use your chisel to fletch small bolt tips."
 skill = "fletching"
 level = 41
 xp = 3.2
+xp_origin = "training"
 requires = ["chisel"]
 remove = ["oyster_pearls"]
 add = [{ id = "pearl_bolt_tips", amount = 24 }]
@@ -50,6 +54,7 @@ message = "You use your chisel to fletch small bolt tips."
 skill = "fletching"
 level = 48
 xp = 3.9
+xp_origin = "training"
 requires = ["chisel"]
 remove = ["red_topaz"]
 add = [{ id = "topaz_bolt_tips", amount = 12 }]
@@ -62,6 +67,7 @@ message = "You use your chisel to fletch small bolt tips."
 skill = "fletching"
 level = 56
 xp = 4.0
+xp_origin = "training"
 requires = ["chisel"]
 remove = ["sapphire"]
 add = [{ id = "sapphire_bolt_tips", amount = 12 }]
@@ -74,6 +80,7 @@ message = "You use your chisel to fletch small bolt tips."
 skill = "fletching"
 level = 58
 xp = 5.5
+xp_origin = "training"
 requires = ["chisel"]
 remove = ["emerald"]
 add = [{ id = "emerald_bolt_tips", amount = 12 }]
@@ -86,6 +93,7 @@ message = "You use your chisel to fletch small bolt tips."
 skill = "fletching"
 level = 63
 xp = 6.3
+xp_origin = "training"
 requires = ["chisel"]
 remove = ["ruby"]
 add = [{ id = "ruby_bolt_tips", amount = 12 }]
@@ -98,6 +106,7 @@ message = "You use your chisel to fletch small bolt tips."
 skill = "fletching"
 level = 65
 xp = 7.0
+xp_origin = "training"
 requires = ["chisel"]
 remove = ["diamond"]
 add = [{ id = "diamond_bolt_tips", amount = 12 }]
@@ -110,6 +119,7 @@ message = "You use your chisel to fletch small bolt tips."
 skill = "fletching"
 level = 71
 xp = 8.2
+xp_origin = "training"
 requires = ["chisel"]
 remove = ["dragonstone"]
 add = [{ id = "dragon_bolt_tips", amount = 12 }]
@@ -122,6 +132,7 @@ message = "You use your chisel to fletch small bolt tips."
 skill = "fletching"
 level = 73
 xp = 9.4
+xp_origin = "training"
 requires = ["chisel"]
 remove = ["onyx"]
 add = [{ id = "onyx_bolt_tips", amount = 12 }]

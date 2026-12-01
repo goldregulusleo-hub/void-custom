@@ -14,6 +14,7 @@ import world.gregs.voidps.engine.client.instruction.handle.interactPlayer
 import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.character.sound
@@ -142,7 +143,7 @@ class ElementalWorkshop : Script {
             message("You place the elemental ore and four heaps of coal into the furnace.")
             delay(5)
             inventory.add("elemental_bar")
-            exp(Skill.Smithing, 7.0)
+            exp(Skill.Smithing, 7.0, XpOrigin.TRAINING)
             message("You retrieve a bar of elemental metal.")
         }
 
@@ -252,7 +253,7 @@ class ElementalWorkshop : Script {
             }
             anim("spinning")
             if (inventory.replace("elemental_bar", "elemental_shield")) {
-                exp(Skill.Smithing, 20.0)
+                exp(Skill.Smithing, 20.0, XpOrigin.TRAINING)
                 message("Following the instructions in the book you make an elemental shield.")
             }
         }

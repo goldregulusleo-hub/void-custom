@@ -9,6 +9,7 @@ import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.clearRenderEmote
 import world.gregs.voidps.engine.entity.character.player.renderEmote
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -50,7 +51,7 @@ class BarbarianOutpost : Script {
             if (success) {
                 exactMove(tile.copy(y = 3549), 60, Direction.SOUTH)
                 delay()
-                exp(Skill.Agility, 22.0)
+                exp(Skill.Agility, 22.0, XpOrigin.TRAINING)
                 message("You skillfully swing across.", ChatType.Filter)
             } else {
                 exactMoveDelay(tile.copy(y = 3550), 50, Direction.SOUTH)
@@ -75,7 +76,7 @@ class BarbarianOutpost : Script {
             if (success) {
                 walkOverDelay(Tile(2541, 3546))
                 clearRenderEmote()
-                exp(Skill.Agility, 13.7)
+                exp(Skill.Agility, 13.7, XpOrigin.TRAINING)
                 message("... and make it safely to the other side.", ChatType.Filter)
             } else {
                 clear("face_entity")
@@ -103,7 +104,7 @@ class BarbarianOutpost : Script {
             delay(2)
             agilityStage(3)
             tele(2537, tile.y.coerceIn(3545, 3546), 1)
-            exp(Skill.Agility, 8.2)
+            exp(Skill.Agility, 8.2, XpOrigin.TRAINING)
         }
 
         objectOperate("Walk-across", "barbarian_outpost_balancing_ledge") {
@@ -118,7 +119,7 @@ class BarbarianOutpost : Script {
                 face(Direction.WEST)
                 anim("ledge_stand_away_right")
                 clearRenderEmote()
-                exp(Skill.Agility, 22.0)
+                exp(Skill.Agility, 22.0, XpOrigin.TRAINING)
                 message("You skillfully edge across the gap.", ChatType.Filter)
             } else {
                 // https://youtu.be/bPFbuMnCx18?si=KJIVXuBftlZ9_Wth&t=47
@@ -158,13 +159,13 @@ class BarbarianOutpost : Script {
             if (target.tile.equals(2542, 3553)) {
                 if (agilityStage == 5) {
                     agilityStage = 0
-                    exp(Skill.Agility, 46.3)
+                    exp(Skill.Agility, 46.3, XpOrigin.TRAINING)
                     inc("barbarian_course_laps")
                 }
             } else {
                 agilityStage(5)
             }
-            exp(Skill.Agility, 13.7)
+            exp(Skill.Agility, 13.7, XpOrigin.TRAINING)
             delay()
         }
     }

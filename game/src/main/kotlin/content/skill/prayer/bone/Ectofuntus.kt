@@ -6,6 +6,7 @@ import world.gregs.voidps.engine.data.config.RowDefinition
 import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.entity.obj.GameObject
@@ -51,7 +52,7 @@ class Ectofuntus : Script {
         face(target)
         anim("worship_ectofuntus")
         sound("worship_ectofuntus")
-        exp(Skill.Prayer, row.int("xp") * MULTIPLIER / 10.0)
+        exp(Skill.Prayer, row.int("xp") * MULTIPLIER / 10.0, XpOrigin.TRAINING)
         inc("ectofuntus_charges")
         message("You put some ectoplasm and bonemeal into the Ectofuntus, and worship it.")
     }

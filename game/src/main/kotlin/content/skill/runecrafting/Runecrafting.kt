@@ -16,6 +16,7 @@ import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.chat.noInterest
 import world.gregs.voidps.engine.entity.character.player.equip.equipped
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.character.sound
@@ -82,7 +83,7 @@ class Runecrafting : Script {
                     message("You need pure essence to bind $combination runes.")
                 }
                 TransactionError.None -> {
-                    exp(Skill.Runecrafting, (combo.int("${item.id}_xp") / 10.0) * successes)
+                    exp(Skill.Runecrafting, (combo.int("${item.id}_xp") / 10.0) * successes, XpOrigin.TRAINING)
                     if (bindingNecklace && equipment.discharge(this, EquipSlot.Amulet.index)) {
                         val charge = equipment.charges(this, EquipSlot.Amulet.index)
                         if (charge > 0) {
@@ -124,7 +125,7 @@ class Runecrafting : Script {
                 player.message("You don't have any rune essences to bind.")
             }
             TransactionError.None -> {
-                player.exp(Skill.Runecrafting, (rune.int("xp") / 10.0) * essence)
+                player.exp(Skill.Runecrafting, (rune.int("xp") / 10.0) * essence, XpOrigin.TRAINING)
                 player.anim("bind_runes")
                 player.gfx("bind_runes")
                 player.sound("bind_runes")

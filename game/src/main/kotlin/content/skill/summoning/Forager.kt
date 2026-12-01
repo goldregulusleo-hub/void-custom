@@ -4,6 +4,7 @@ import world.gregs.voidps.engine.Script
 import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.item.drop.DropTables
 import world.gregs.voidps.engine.inv.add
@@ -86,7 +87,7 @@ class Forager(private val dropTables: DropTables) : Script {
                 continue
             }
             beastOfBurden.add(item.id, item.amount)
-            FORAGE_FISHING_XP[follower?.id]?.get(item.id)?.let { exp(Skill.Fishing, it) }
+            FORAGE_FISHING_XP[follower?.id]?.get(item.id)?.let { exp(Skill.Fishing, it, XpOrigin.TRAINING) }
             produced = true
         }
         if (produced) {

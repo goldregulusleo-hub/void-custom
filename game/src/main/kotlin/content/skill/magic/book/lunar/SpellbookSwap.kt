@@ -12,6 +12,7 @@ import world.gregs.voidps.engine.client.variable.start
 import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.queue.queue
 import world.gregs.voidps.engine.timer.Timer
@@ -70,7 +71,7 @@ class SpellbookSwap : Script {
         start("action_delay", 3)
         anim("spellbook_swap")
         gfx("spellbook_swap")
-        exp(Skill.Magic, Tables.int("spells.spellbook_swap.xp") / 10.0)
+        exp(Skill.Magic, Tables.int("spells.spellbook_swap.xp") / 10.0, XpOrigin.TRAINING)
         set("spellbook_swap", book)
         softTimers.start("spellbook_swap")
         open(book)

@@ -5,6 +5,7 @@ import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.entity.character.player.clearRenderEmote
 import world.gregs.voidps.engine.entity.character.player.renderEmote
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.type.Direction
@@ -34,7 +35,7 @@ class EaglesEyries : Script {
                 delay(7)
             }
             clearAnim()
-            exp(Skill.Agility, 1.0)
+            exp(Skill.Agility, 1.0, XpOrigin.TRAINING)
         }
 
         objectOperate("Climb", "rocky_handholds_bottom") {
@@ -46,7 +47,7 @@ class EaglesEyries : Script {
             renderEmote("climbing")
             walkOverDelay(Tile(2744, 3830, 1))
             clearRenderEmote()
-            exp(Skill.Agility, 1.0)
+            exp(Skill.Agility, 1.0, XpOrigin.TRAINING)
         }
 
         objectOperate("Climb", "rocky_handholds_top") {
@@ -57,7 +58,7 @@ class EaglesEyries : Script {
             anim("rocks_climb_down", delay = 15)
             exactMoveDelay(Tile(2740, 3830, 1), 90, Direction.EAST)
             clearAnim()
-            exp(Skill.Agility, 1.0)
+            exp(Skill.Agility, 1.0, XpOrigin.TRAINING)
         }
     }
 }

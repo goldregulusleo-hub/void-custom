@@ -8,6 +8,7 @@ import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.clearRenderEmote
 import world.gregs.voidps.engine.entity.character.player.renderEmote
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.type.Direction
 import world.gregs.voidps.type.Tile
@@ -24,7 +25,7 @@ class GnomeStronghold : Script {
             walkOverDelay(Tile(2474, 3429))
             clearRenderEmote()
             agilityStage(1)
-            exp(Skill.Agility, 7.5)
+            exp(Skill.Agility, 7.5, XpOrigin.TRAINING)
             message("... and make it safely to the other side.", ChatType.Filter)
         }
 
@@ -37,7 +38,7 @@ class GnomeStronghold : Script {
             delay(2)
             agilityStage(2)
             tele(tile.x.coerceIn(2471, 2476), 3424, 1)
-            exp(Skill.Agility, 7.5)
+            exp(Skill.Agility, 7.5, XpOrigin.TRAINING)
         }
 
         objectOperate("Climb", "gnome_tree_branch_up") {
@@ -48,7 +49,7 @@ class GnomeStronghold : Script {
             message("... to the platform above.", ChatType.Filter)
             agilityStage(3)
             tele(2473, 3420, 2)
-            exp(Skill.Agility, 5.0)
+            exp(Skill.Agility, 5.0, XpOrigin.TRAINING)
         }
 
         objectOperate("Walk-on", "gnome_balancing_rope") {
@@ -57,7 +58,7 @@ class GnomeStronghold : Script {
             walkOverDelay(Tile(2483, 3420, 2))
             agilityStage(4)
             clearRenderEmote()
-            exp(Skill.Agility, 7.5)
+            exp(Skill.Agility, 7.5, XpOrigin.TRAINING)
             message("You passed the obstacle successfully.", ChatType.Filter)
         }
 
@@ -65,7 +66,7 @@ class GnomeStronghold : Script {
             renderEmote("rope_balance")
             walkOverDelay(Tile(2477, 3420, 2))
             clearRenderEmote()
-            exp(Skill.Agility, 7.5)
+            exp(Skill.Agility, 7.5, XpOrigin.TRAINING)
             message("You passed the obstacle successfully.", ChatType.Filter)
         }
 
@@ -75,7 +76,7 @@ class GnomeStronghold : Script {
             delay(2)
             agilityStage(5)
             tele(2486, 3420, 0)
-            exp(Skill.Agility, 5.0)
+            exp(Skill.Agility, 5.0, XpOrigin.TRAINING)
         }
 
         objectOperate("Climb-over", "gnome_obstacle_net_free_standing") { (target) ->
@@ -87,7 +88,7 @@ class GnomeStronghold : Script {
             agilityStage(6)
             val direction = target.tile.delta(tile).toDirection().vertical()
             tele(tile.add(direction.delta).add(direction.delta))
-            exp(Skill.Agility, 7.5)
+            exp(Skill.Agility, 7.5, XpOrigin.TRAINING)
         }
 
         objectOperate("Squeeze-through", "gnome_obstacle_pipe_*") { (target) ->
@@ -105,9 +106,9 @@ class GnomeStronghold : Script {
             if (agilityStage == 6) {
                 agilityStage = 0
                 inc("gnome_course_laps")
-                exp(Skill.Agility, 39.0)
+                exp(Skill.Agility, 39.0, XpOrigin.TRAINING)
             }
-            exp(Skill.Agility, 7.5)
+            exp(Skill.Agility, 7.5, XpOrigin.TRAINING)
         }
     }
 }

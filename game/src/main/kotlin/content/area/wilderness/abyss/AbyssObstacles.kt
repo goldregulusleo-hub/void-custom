@@ -11,6 +11,7 @@ import world.gregs.voidps.engine.client.turnCamera
 import world.gregs.voidps.engine.entity.character.move.tele
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.sound
@@ -77,7 +78,7 @@ class AbyssObstacles : Script {
             turnCamera(tile.region.tile, 0, 0, 0)
             moveCamera(offset, 0, 0, 0)
             clearCamera()
-            exp(Skill.Mining, 25.0)
+            exp(Skill.Mining, 25.0, XpOrigin.TRAINING)
         }
 
         objectOperate("Chop", "abyss_tendrils") { (target) ->
@@ -114,7 +115,7 @@ class AbyssObstacles : Script {
             turnCamera(tile.region.tile, 0, 0, 0)
             moveCamera(offset, 0, 0, 0)
             clearCamera()
-            exp(Skill.Woodcutting, 25.0)
+            exp(Skill.Woodcutting, 25.0, XpOrigin.TRAINING)
         }
 
         objectOperate("Burn-down", "abyss_boil") { (target) ->
@@ -149,7 +150,7 @@ class AbyssObstacles : Script {
             turnCamera(tile.region.tile, 0, 0, 0)
             moveCamera(offset, 0, 0, 0)
             clearCamera()
-            exp(Skill.Firemaking, 25.0)
+            exp(Skill.Firemaking, 25.0, XpOrigin.TRAINING)
         }
 
         objectOperate("Distract", "abyss_eyes") { (target) ->
@@ -179,7 +180,7 @@ class AbyssObstacles : Script {
             turnCamera(tile.region.tile, 0, 0, 0)
             moveCamera(offset, 0, 0, 0)
             clearCamera()
-            exp(Skill.Thieving, 25.0)
+            exp(Skill.Thieving, 25.0, XpOrigin.TRAINING)
         }
 
         objectOperate("Squeeze-through", "abyss_gap") { (target) ->
@@ -207,7 +208,7 @@ class AbyssObstacles : Script {
             turnCamera(tile.region.tile, 0, 0, 0)
             moveCamera(offset, 0, 0, 0)
             clearCamera()
-            exp(Skill.Agility, 25.0)
+            exp(Skill.Agility, 25.0, XpOrigin.TRAINING)
         }
 
         objectOperate("Go-through", "abyss_passage") { (target) ->

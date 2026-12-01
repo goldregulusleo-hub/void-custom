@@ -6,6 +6,7 @@ import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.sound
@@ -51,7 +52,7 @@ class PortSarim : Script {
             message("You pick the lock on the prison door.", type = ChatType.Filter)
             sound("chest_open")
             sound("iron_door_open")
-            exp(Skill.Thieving, 4.0)
+            exp(Skill.Thieving, 4.0, XpOrigin.TRAINING)
             enterDoor(door)
             clearAnim()
         }

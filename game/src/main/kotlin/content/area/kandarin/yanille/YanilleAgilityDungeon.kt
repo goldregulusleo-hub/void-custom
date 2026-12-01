@@ -15,6 +15,7 @@ import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.clearRenderEmote
 import world.gregs.voidps.engine.entity.character.player.renderEmote
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -76,7 +77,7 @@ class YanilleAgilityDungeon : Script {
             message("You climb up the pile of rubble...")
             delay(2)
             tele(Tile(2614, 9505))
-            exp(Skill.Agility, 5.5)
+            exp(Skill.Agility, 5.5, XpOrigin.TRAINING)
         }
 
         objectOperate("Climb-down", "yanille_dungeon_rubble_2") {
@@ -143,7 +144,7 @@ class YanilleAgilityDungeon : Script {
             sound("locked")
             if (success(levels.get(Skill.Thieving))) {
                 message("You manage to pick the lock.")
-                exp(Skill.Thieving, 50.0)
+                exp(Skill.Thieving, 50.0, XpOrigin.TRAINING)
                 enterDoor(target)
             } else {
                 message("You fail to pick the lock.")
@@ -209,7 +210,7 @@ class YanilleAgilityDungeon : Script {
         sound("monkeybars_off")
         delay(2)
         this["monkey_business_task"] = true
-        exp(Skill.Agility, 20.0)
+        exp(Skill.Agility, 20.0, XpOrigin.TRAINING)
     }
 
     private suspend fun Player.squeezeThroughPipe() {
@@ -234,7 +235,7 @@ class YanilleAgilityDungeon : Script {
             delay()
             anim("climb_through_pipe", delay = 20)
             exactMoveDelay(end, delay = 95, direction = direction, startDelay = 5)
-            exp(Skill.Agility, 7.5)
+            exp(Skill.Agility, 7.5, XpOrigin.TRAINING)
         } finally {
             obstaclePipeBusy = false
         }
@@ -272,7 +273,7 @@ class YanilleAgilityDungeon : Script {
             walkOverDelay(end, forceWalk = true)
             clearRenderEmote()
             message("You skillfully edge across the gap.")
-            exp(Skill.Agility, 22.5)
+            exp(Skill.Agility, 22.5, XpOrigin.TRAINING)
         } finally {
             balancingLedgeBusy = false
         }

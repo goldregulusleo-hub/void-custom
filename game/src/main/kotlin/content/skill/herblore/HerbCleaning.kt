@@ -4,6 +4,7 @@ import world.gregs.voidps.engine.Script
 import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.data.definition.Rows
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.inv.inventory
@@ -21,7 +22,7 @@ class HerbCleaning : Script {
             }
 
             if (inventory.replace(slot, item.id, item.id.replace("grimy", "clean"))) {
-                exp(Skill.Herblore, herb.int("xp") / 10.0)
+                exp(Skill.Herblore, herb.int("xp") / 10.0, XpOrigin.TRAINING)
                 val herbName = herb.string("name")
                 // https://www.youtube.com/watch?v=STcDTFTtqfs
                 message("You clean the dirt from the $herbName.")

@@ -13,6 +13,7 @@ import kotlinx.serialization.encoding.Encoder
 import world.gregs.voidps.engine.data.config.ItemOnItemDefinition
 import world.gregs.voidps.engine.data.snapshot.serializer.IntRangeSerializer
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.item.Item
 import java.util.IdentityHashMap
 
@@ -36,6 +37,7 @@ internal object ItemOnItemStateSerializer : KSerializer<Map<String, List<ItemOnI
         element("question", String.serializer().descriptor)
         element("maximum", Int.serializer().descriptor)
         element("members", Boolean.serializer().descriptor)
+        element("xpOrigin", String.serializer().descriptor)
         element("keys", String.serializer().descriptor)
     }
 
@@ -78,6 +80,7 @@ internal object ItemOnItemStateSerializer : KSerializer<Map<String, List<ItemOnI
             encoder.encodeString(definition.question)
             encoder.encodeInt(definition.maximum)
             encoder.encodeBoolean(definition.members)
+            encoder.encodeString(definition.xpOrigin.name)
         }
         encoder.encodeInt(value.size)
         for ((key, list) in value) {
@@ -113,6 +116,7 @@ internal object ItemOnItemStateSerializer : KSerializer<Map<String, List<ItemOnI
                 question = decoder.decodeString(),
                 maximum = decoder.decodeInt(),
                 members = decoder.decodeBoolean(),
+                xpOrigin = XpOrigin.valueOf(decoder.decodeString()),
             )
         }
         val size = decoder.decodeInt()

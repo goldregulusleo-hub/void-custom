@@ -13,6 +13,7 @@ import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.chat.inventoryFull
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.sound
@@ -69,7 +70,7 @@ class FarmingPatchPick : Script {
         player.message("You examine the tree for signs of disease and find that it is in perfect health.", ChatType.Filter)
         player[target.id] = player[target.id, "weeds_3"].replace("_claim", "_life1")
         val xp: Double = def.getOrNull("farming_xp") ?: return
-        player.exp(Skill.Farming, xp)
+        player.exp(Skill.Farming, xp, XpOrigin.TRAINING)
     }
 
     private suspend fun pick(player: Player, interact: PlayerOnObjectInteract) {
@@ -106,7 +107,7 @@ class FarmingPatchPick : Script {
             if (tree) {
                 message("You pick ${item.id.an()} ${item.def.name.lowercase()}.", ChatType.Filter)
             }
-            exp(Skill.Farming, item.def["farming_xp", 0.0])
+            exp(Skill.Farming, item.def["farming_xp", 0.0], XpOrigin.TRAINING)
             val chance = item.def.getOrNull<String>("farming_chance")?.toIntRange(inclusive = true)
             if (chance == null || !saveLife(this, chance, obj)) {
                 val value = get(obj.id, "weeds_life3")

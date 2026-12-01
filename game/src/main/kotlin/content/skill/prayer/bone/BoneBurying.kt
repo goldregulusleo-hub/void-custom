@@ -8,6 +8,7 @@ import world.gregs.voidps.engine.client.variable.start
 import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.inv.inventory
@@ -30,7 +31,7 @@ class BoneBurying : Script {
             }
             start("bone_delay", 1)
             anim("climb_down")
-            exp(Skill.Prayer, xp / 10.0)
+            exp(Skill.Prayer, xp / 10.0, XpOrigin.TRAINING)
             sound("bury_bones")
             set("i_wonder_if_itll_sprout_task", true)
             strongQueue("bury", 2) {

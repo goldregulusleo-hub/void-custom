@@ -21,6 +21,7 @@ import world.gregs.voidps.engine.entity.character.npc.NPCs
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -104,9 +105,9 @@ class Impling(val dropTables: DropTables) : Script {
                 message("You manage to catch the impling and squeeze it into a jar.", ChatType.Filter)
             }
             if (puroPuro) {
-                exp(Skill.Hunter, row.int("xp_puro") / 10.0)
+                exp(Skill.Hunter, row.int("xp_puro") / 10.0, XpOrigin.TRAINING)
             } else {
-                exp(Skill.Hunter, row.int("xp") / 10.0)
+                exp(Skill.Hunter, row.int("xp") / 10.0, XpOrigin.TRAINING)
             }
         }
 

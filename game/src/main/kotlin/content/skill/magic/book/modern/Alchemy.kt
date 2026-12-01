@@ -15,6 +15,7 @@ import world.gregs.voidps.engine.data.definition.Rows
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.inventoryFull
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.entity.item.Item
@@ -71,7 +72,7 @@ class Alchemy : Script {
                 player.anim(Magic.animation(player, row))
                 player.gfx(Magic.graphic(player, row))
                 player.sound(spell)
-                player.exp(Skill.Magic, row.int("xp") / 10.0)
+                player.exp(Skill.Magic, row.int("xp") / 10.0, XpOrigin.TRAINING)
                 player.tab(Tab.MagicSpellbook)
             }
         }

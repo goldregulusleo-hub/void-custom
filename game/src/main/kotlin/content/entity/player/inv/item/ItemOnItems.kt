@@ -134,7 +134,7 @@ class ItemOnItems(val itemOnItemDefs: ItemOnItemDefinitions) : Script {
                 player.message(def.message, ChatType.Filter)
             }
             if (skill != null) {
-                player.exp(skill, def.xp)
+                player.exp(skill, def.xp, def.xpOrigin)
             }
             Items.craft(player, def)
         } else {

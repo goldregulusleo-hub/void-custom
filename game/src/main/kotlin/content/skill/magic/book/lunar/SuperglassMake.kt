@@ -7,6 +7,7 @@ import world.gregs.voidps.engine.client.variable.hasClock
 import world.gregs.voidps.engine.client.variable.start
 import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.inv.inventory
@@ -59,8 +60,8 @@ class SuperglassMake : Script {
             anim("lunar_cast_charge")
             gfx(spell)
             sound(spell)
-            exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0)
-            exp(Skill.Crafting, 10.0 * glass)
+            exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0, XpOrigin.TRAINING)
+            exp(Skill.Crafting, 10.0 * glass, XpOrigin.TRAINING)
             message("You cast the spell and the items fuse into molten glass.")
         }
     }

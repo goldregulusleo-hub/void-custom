@@ -9,6 +9,7 @@ import world.gregs.voidps.engine.client.variable.start
 import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.areaSound
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 
 class FertileSoil : Script {
@@ -42,7 +43,7 @@ class FertileSoil : Script {
             delay(3)
             addVarbit("patch_super_compost", target.id)
             message("You treat the ${target.patchName()} with supercompost.")
-            exp(Skill.Magic, Tables.int("spells.fertile_soil.xp") / 10.0)
+            exp(Skill.Magic, Tables.int("spells.fertile_soil.xp") / 10.0, XpOrigin.TRAINING)
         }
     }
 }

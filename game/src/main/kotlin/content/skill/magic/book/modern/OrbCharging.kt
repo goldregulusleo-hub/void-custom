@@ -9,6 +9,7 @@ import world.gregs.voidps.engine.client.variable.hasClock
 import world.gregs.voidps.engine.client.variable.start
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.inv.inventory
@@ -56,6 +57,7 @@ class OrbCharging : Script {
                 "air" -> 76.0
                 else -> 56.0
             },
+            XpOrigin.TRAINING,
         )
         weakQueue("charge_orb", 6) {
             chargeOrb(type, amount - 1)

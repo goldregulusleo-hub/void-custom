@@ -1,6 +1,7 @@
 package world.gregs.voidps.engine.data.config
 
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.item.Item
 
@@ -25,6 +26,7 @@ import world.gregs.voidps.engine.entity.item.Item
  * @param question override for make-x question
  * @param maximum the maximum number of make-x allowed
  * @param members only can be made on members worlds
+ * @param xpOrigin explicit source of the recipe's experience, unknown for unclassified recipes
  */
 data class ItemOnItemDefinition(
     val skill: Skill? = null,
@@ -48,6 +50,7 @@ data class ItemOnItemDefinition(
     val question: String = "How many would you like to $type?",
     val maximum: Int = -1,
     val members: Boolean = false,
+    val xpOrigin: XpOrigin = XpOrigin.UNKNOWN,
 ) {
 
     companion object {

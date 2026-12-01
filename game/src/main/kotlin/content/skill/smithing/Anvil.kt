@@ -21,6 +21,7 @@ import world.gregs.voidps.engine.data.definition.Rows
 import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.inv.inventory
@@ -192,7 +193,7 @@ class Anvil : Script {
             when (inventory.transaction.error) {
                 is TransactionError.Deficient -> message("You do not have enough bars to smith this item.")
                 TransactionError.None -> {
-                    exp(Skill.Smithing, row.int("xp") / 10.0)
+                    exp(Skill.Smithing, row.int("xp") / 10.0, XpOrigin.TRAINING)
                     smith(metal, bars, quantity, type, row, count - 1, false)
                     val name = type.removeSuffix("_unf").replace("_", " ")
                     message("You hammer the $metal and make${name.an()} $name.")

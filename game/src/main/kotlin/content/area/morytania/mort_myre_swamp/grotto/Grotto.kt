@@ -7,6 +7,7 @@ import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.entity.character.player.clearRenderEmote
 import world.gregs.voidps.engine.entity.character.player.renderEmote
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.sound
@@ -25,7 +26,7 @@ class Grotto : Script {
                 anim("stepping_stone_step", delay = 30)
                 sound("jump", delay = 60)
                 exactMoveDelay(target.tile.addY(direction.delta.y * 2), startDelay = 58, delay = 70, direction = direction)
-                exp(Skill.Agility, 15.0)
+                exp(Skill.Agility, 15.0, XpOrigin.TRAINING)
             } else {
                 anim("rope_walk_fall_${if (direction == Direction.SOUTH) "right" else "left"}", delay = 30)
                 var river = Tile(3439, 3330)
@@ -46,7 +47,7 @@ class Grotto : Script {
                 walkOverDelay(river.add(direction))
                 message("You nearly drown in the disgusting swamp.")
                 damage(random.nextInt(70))
-                exp(Skill.Agility, 2.0)
+                exp(Skill.Agility, 2.0, XpOrigin.TRAINING)
             }
         }
     }

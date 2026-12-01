@@ -8,6 +8,7 @@ import world.gregs.voidps.engine.entity.character.mode.EmptyMode
 import world.gregs.voidps.engine.entity.character.mode.Mode
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 
@@ -25,7 +26,7 @@ class Dream : Script {
             }
             gfx(spell)
             sound(spell)
-            exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0)
+            exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0, XpOrigin.TRAINING)
             softTimers.startIfAbsent("restore_hitpoints")
             mode = DreamMode(this)
         }

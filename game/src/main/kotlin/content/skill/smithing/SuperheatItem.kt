@@ -6,6 +6,7 @@ import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.data.definition.Rows
 import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.character.sound
@@ -45,8 +46,8 @@ class SuperheatItem : Script {
                 anim(spell)
                 gfx(spell)
                 val xp = row.int("xp") / 10.0
-                exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0)
-                exp(Skill.Smithing, Furnace.goldXp(this, bar, xp))
+                exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0, XpOrigin.TRAINING)
+                exp(Skill.Smithing, Furnace.goldXp(this, bar, xp), XpOrigin.TRAINING)
             } else {
                 sound("superheat_fail")
             }

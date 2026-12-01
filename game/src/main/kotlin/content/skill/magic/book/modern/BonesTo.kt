@@ -9,6 +9,7 @@ import world.gregs.voidps.engine.data.definition.Areas
 import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.inv.inventory
@@ -73,7 +74,7 @@ class BonesTo : Script {
         player.gfx("bones_to_spell")
         player.sound("bones_to_spell")
         if (tabletSlot == -1) {
-            player.exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0)
+            player.exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0, XpOrigin.TRAINING)
         }
     }
 

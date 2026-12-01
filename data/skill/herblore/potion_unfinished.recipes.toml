@@ -202,6 +202,7 @@ message = "You put the Torstol leaf into the vial of water."
 skill = "herblore"
 level = 22
 xp = 25.0
+xp_origin = "training"
 ticks = 2
 remove = ["restore_potion_3", "garlic", "silver_dust"]
 add = ["guthix_balance_unf_3"]

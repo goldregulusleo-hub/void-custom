@@ -18,6 +18,7 @@ import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.chat.inventoryFull
 import world.gregs.voidps.engine.entity.character.player.equip.equipped
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Interpolation.interpolate
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
@@ -105,7 +106,7 @@ class Pickpocketing(val combatDefinitions: CombatDefinitions, val dropTables: Dr
                 ChatType.Filter,
             )
             val xp = pickpocket.int("xp") / 10.0
-            exp(Skill.Thieving, xp)
+            exp(Skill.Thieving, xp, XpOrigin.TRAINING)
         } else {
             target.face(this)
             target.say("What do you think you're doing?")

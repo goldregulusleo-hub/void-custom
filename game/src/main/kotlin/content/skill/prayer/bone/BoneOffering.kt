@@ -10,6 +10,7 @@ import world.gregs.voidps.engine.entity.character.mode.EmptyMode
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.item.Item
 import world.gregs.voidps.engine.inv.inventory
@@ -37,7 +38,7 @@ class BoneOffering : Script {
         val xp = Tables.intOrNull("bones.${item.id}.xp") ?: return
         repeat(amount) {
             if (inventory.remove(item.id)) {
-                exp(Skill.Prayer, (xp / 10.0) * bonus)
+                exp(Skill.Prayer, (xp / 10.0) * bonus, XpOrigin.TRAINING)
                 anim("offer_bones")
                 areaGfx("bone_offering", tile)
                 message(

@@ -13,6 +13,7 @@ import world.gregs.voidps.engine.entity.World
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.name
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.item.Item
@@ -115,7 +116,7 @@ class Jewellery : Script {
             }
             when (inventory.transaction.error) {
                 TransactionError.None -> {
-                    exp(Skill.Crafting, xp.toDouble())
+                    exp(Skill.Crafting, xp.toDouble(), XpOrigin.TRAINING)
                     make(item, gem, amount - 1)
                 }
                 else -> logger.warn { "Error crafting jewellery ${inventory.transaction.error} $name $item $gem $amount ${inventory.items.toList()}" }

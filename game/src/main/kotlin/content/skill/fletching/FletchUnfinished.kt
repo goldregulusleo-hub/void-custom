@@ -10,6 +10,7 @@ import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.inv.inventory
@@ -95,7 +96,7 @@ fun Player.fletchLog(
         val itemCreated = getFletched(addItem)
         message("You carefully cut the wood into $itemCreated.", ChatType.Game)
         val xp = unf.int("xp") / 10.0
-        exp(Skill.Fletching, xp)
+        exp(Skill.Fletching, xp, XpOrigin.TRAINING)
         animate()
         fletchLog(addItem, unf, logId, amount - 1, animate, hasTool, onMissingTool)
     }

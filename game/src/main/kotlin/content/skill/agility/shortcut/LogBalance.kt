@@ -9,6 +9,7 @@ import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.clearRenderEmote
 import world.gregs.voidps.engine.entity.character.player.renderEmote
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -36,7 +37,7 @@ class LogBalance : Script {
                 walkOverDelay(target.tile.copy(2603))
             }
             clearRenderEmote()
-            exp(Skill.Agility, 8.5)
+            exp(Skill.Agility, 8.5, XpOrigin.TRAINING)
             message("... and make it safely to the other side.", ChatType.Filter)
         }
 
@@ -60,7 +61,7 @@ class LogBalance : Script {
                 message("You make it across the log without any problems.")
                 clearRenderEmote()
                 delay()
-                exp(Skill.Agility, 4.0)
+                exp(Skill.Agility, 4.0, XpOrigin.TRAINING)
             } else {
                 message("You lose your footing and fall into the water.")
                 anim("fall_off_log_left")
@@ -79,7 +80,7 @@ class LogBalance : Script {
                 clearRenderEmote()
                 walkOverDelay(middle.addY(-7).add(direction.delta.x * 2))
                 damage(random.nextInt(20, 41))
-                exp(Skill.Agility, 2.0)
+                exp(Skill.Agility, 2.0, XpOrigin.TRAINING)
             }
         }
     }
@@ -102,7 +103,7 @@ class LogBalance : Script {
         renderEmote("rope_balance")
         walkOverDelay(to)
         clearRenderEmote()
-        exp(Skill.Agility, 7.5)
+        exp(Skill.Agility, 7.5, XpOrigin.TRAINING)
         message("... and make it safely to the other side.", ChatType.Filter)
     }
 }

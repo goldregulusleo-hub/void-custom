@@ -17,6 +17,7 @@ import world.gregs.voidps.engine.entity.character.mode.combat.CombatDamage
 import world.gregs.voidps.engine.entity.character.npc.NPC
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.character.soundGlobal
@@ -163,7 +164,7 @@ class DragonfireShield : Script {
         if (!success) {
             return
         }
-        exp(Skill.Smithing, 2000.0)
+        exp(Skill.Smithing, 2000.0, XpOrigin.TRAINING)
         statement(
             """
             Even for an experienced armourer it is not an easy task, but

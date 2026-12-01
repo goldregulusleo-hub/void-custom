@@ -5,6 +5,7 @@ import world.gregs.voidps.engine.entity.character.move.tele
 import world.gregs.voidps.engine.entity.character.player.clearRenderEmote
 import world.gregs.voidps.engine.entity.character.player.renderEmote
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.type.Direction
@@ -25,7 +26,7 @@ class BarbarianAdvanced : Script {
             anim("barbarian_wall_jump")
             exactMoveDelay(Tile(2538, 3545, 2), 30, Direction.NORTH)
             delay(1)
-            exp(Skill.Agility, 15.0)
+            exp(Skill.Agility, 15.0, XpOrigin.TRAINING)
             agilityStage(3)
         }
 
@@ -39,7 +40,7 @@ class BarbarianAdvanced : Script {
             tele(2536, 3546, 3)
             anim("barbarian_wall_stand_up")
             delay()
-            exp(Skill.Agility, 15.0)
+            exp(Skill.Agility, 15.0, XpOrigin.TRAINING)
             agilityStage(4)
         }
 
@@ -54,7 +55,7 @@ class BarbarianAdvanced : Script {
             exactMoveDelay(Tile(2532, 3553, 3), 60, Direction.NORTH)
             target.anim("barbarian_spring_reset")
             delay(2)
-            exp(Skill.Agility, 15.0)
+            exp(Skill.Agility, 15.0, XpOrigin.TRAINING)
             agilityStage(5)
         }
 
@@ -66,7 +67,7 @@ class BarbarianAdvanced : Script {
             exactMoveDelay(Tile(2536, 3553, 3), 45, Direction.EAST)
             renderEmote("beam_balance")
             delay()
-            exp(Skill.Agility, 15.0)
+            exp(Skill.Agility, 15.0, XpOrigin.TRAINING)
             agilityStage(6)
         }
 
@@ -77,7 +78,7 @@ class BarbarianAdvanced : Script {
             tele(2539, 3553, 2)
             anim("jump_land")
             delay()
-            exp(Skill.Agility, 15.0)
+            exp(Skill.Agility, 15.0, XpOrigin.TRAINING)
             agilityStage(7)
         }
 
@@ -94,11 +95,11 @@ class BarbarianAdvanced : Script {
             tele(2544, tile.y, 0)
             anim("jump_land")
             delay()
-            exp(Skill.Agility, 15.0)
+            exp(Skill.Agility, 15.0, XpOrigin.TRAINING)
             if (agilityStage == 7) {
                 agilityStage = 0
                 inc("barbarian_course_advanced_laps")
-                exp(Skill.Agility, 615.0)
+                exp(Skill.Agility, 615.0, XpOrigin.TRAINING)
             }
         }
     }

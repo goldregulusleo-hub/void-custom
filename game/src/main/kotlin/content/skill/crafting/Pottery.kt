@@ -8,6 +8,7 @@ import world.gregs.voidps.engine.data.definition.Rows
 import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.character.sound
@@ -82,7 +83,7 @@ class Pottery : Script {
             }
             sound("pottery")
             val xp = pottery.int("xp") / 10.0
-            exp(Skill.Crafting, xp)
+            exp(Skill.Crafting, xp, XpOrigin.TRAINING)
             make(animation, obj, item, id, amount - 1)
             message("You make the clay into a ${id.toLowerSpaceCase()}.")
         }

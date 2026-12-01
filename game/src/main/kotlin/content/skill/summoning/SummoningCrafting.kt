@@ -11,6 +11,7 @@ import world.gregs.voidps.engine.data.definition.EnumDefinitions
 import world.gregs.voidps.engine.data.definition.ItemDefinitions
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.item.Item
 import world.gregs.voidps.engine.inv.inventory
@@ -126,7 +127,7 @@ class SummoningCrafting : Script {
 
         if (player.inventory.transaction.error == TransactionError.None) {
             player.anim("summoning_infuse")
-            player.exp(Skill.Summoning, xpPerCraft * amountToCraft)
+            player.exp(Skill.Summoning, xpPerCraft * amountToCraft, XpOrigin.TRAINING)
             player.closeMenu()
         }
     }
@@ -157,7 +158,7 @@ class SummoningCrafting : Script {
 
         if (player.inventory.transaction.error == TransactionError.None) {
             player.anim("summoning_infuse")
-            player.exp(Skill.Summoning, xpPerCraft * amountToTransform)
+            player.exp(Skill.Summoning, xpPerCraft * amountToTransform, XpOrigin.TRAINING)
             player.closeMenu()
         }
     }
