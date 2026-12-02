@@ -13,6 +13,7 @@ import world.gregs.voidps.engine.data.definition.Rows
 import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.item.Item
@@ -101,7 +102,7 @@ class SilverCasting : Script {
             } else {
                 inventory.replace("silver_bar", product)
             }
-            exp(Skill.Crafting, exp / 10.0)
+            exp(Skill.Crafting, exp / 10.0, XpOrigin.TRAINING)
             make(item, amount - 1)
         }
     }

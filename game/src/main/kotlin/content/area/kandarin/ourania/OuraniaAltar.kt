@@ -7,6 +7,7 @@ import world.gregs.voidps.engine.client.variable.start
 import world.gregs.voidps.engine.data.definition.Rows
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.entity.item.drop.DropTables
@@ -53,7 +54,7 @@ class OuraniaAltar(val drops: DropTables) : Script {
                     message("You don't have any pure essences to bind.")
                 }
                 TransactionError.None -> {
-                    exp(Skill.Runecrafting, experience)
+                    exp(Skill.Runecrafting, experience, XpOrigin.TRAINING)
                     anim("bind_runes")
                     gfx("bind_runes")
                     sound("bind_runes")

@@ -5,6 +5,7 @@ import world.gregs.voidps.engine.Script
 import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.sound
@@ -50,7 +51,7 @@ class MagicAxeHut : Script {
                 return@objectOperate
             }
             message("You manage to pick the lock.")
-            exp(Skill.Thieving, 22.5)
+            exp(Skill.Thieving, 22.5, XpOrigin.TRAINING)
             enterDoor(target)
         }
     }

@@ -11,6 +11,7 @@ import world.gregs.voidps.engine.data.definition.CombatDefinitions
 import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.npc.NPC
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 
@@ -36,7 +37,7 @@ class MonsterExamine(val combatDefinitions: CombatDefinitions) : Script {
             anim("lunar_examine")
             gfx("monster_examine")
             sound("stat_spy")
-            exp(Skill.Magic, Tables.int("spells.monster_examine.xp") / 10.0)
+            exp(Skill.Magic, Tables.int("spells.monster_examine.xp") / 10.0, XpOrigin.TRAINING)
             open("monster_stat_spy")
             clear("spell")
             val maxHit = maxHit(target)

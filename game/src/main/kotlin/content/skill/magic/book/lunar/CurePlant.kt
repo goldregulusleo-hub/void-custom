@@ -7,6 +7,7 @@ import world.gregs.voidps.engine.client.variable.start
 import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.areaSound
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 
 class CurePlant : Script {
@@ -36,7 +37,7 @@ class CurePlant : Script {
             areaSound("lunar_fertilize", target.tile, radius = 10)
             delay(3)
             set(target.id, value.replace("_diseased", ""))
-            exp(Skill.Magic, Tables.int("spells.cure_plant.xp") / 10.0)
+            exp(Skill.Magic, Tables.int("spells.cure_plant.xp") / 10.0, XpOrigin.TRAINING)
         }
     }
 }

@@ -42,15 +42,15 @@ Los criterios de 9B-3B están cumplidos:
 
 ## 3. Baseline y estado Git inicial
 
-| Elemento | Valor confirmado |
-|---|---|
-| Rama | `feature/xp-origin-combat-slayer` |
-| Commit baseline | `32151cba91ed20ebcc6c9225bfbf2170a9b8526b` |
-| Mensaje baseline | `Merge pull request #6 from goldregulusleo-hub/feature/xp-origin-training-pilot` |
-| Commit del piloto 9B-3A | `55b4f2d08c56cbb9b87ddb1347124781060a234f` |
-| Rama estable protegida | `stable/2.12.0` |
-| Estado inicial | Limpio |
-| Commit de entrega | Commit local descendiente del baseline con asunto `feat(game): classify combat and slayer XP origins` |
+|        Elemento         |                                           Valor confirmado                                            |
+|-------------------------|-------------------------------------------------------------------------------------------------------|
+| Rama                    | `feature/xp-origin-combat-slayer`                                                                     |
+| Commit baseline         | `32151cba91ed20ebcc6c9225bfbf2170a9b8526b`                                                            |
+| Mensaje baseline        | `Merge pull request #6 from goldregulusleo-hub/feature/xp-origin-training-pilot`                      |
+| Commit del piloto 9B-3A | `55b4f2d08c56cbb9b87ddb1347124781060a234f`                                                            |
+| Rama estable protegida  | `stable/2.12.0`                                                                                       |
+| Estado inicial          | Limpio                                                                                                |
+| Commit de entrega       | Commit local descendiente del baseline con asunto `feat(game): classify combat and slayer XP origins` |
 
 El hash del commit de entrega se informa en el cierre externo. No se incrusta dentro del documento versionado porque este archivo forma parte del contenido que determina ese mismo hash.
 
@@ -60,13 +60,13 @@ No se creó otra rama. No se modificaron stable, tags, remotos o versiones. No s
 
 ### 4.1 Contrato central existente
 
-| Ruta | Símbolo | Resultado de auditoría |
-|---|---|---|
-| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/Experience.kt` | `Experience.add` | La política custom sólo se consulta para origen explícito; luego se aplican décimas, Bonus XP, tasa mundial y truncamiento. No se modificó. |
-| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/XpOrigin.kt` | `XpOrigin.COMBAT` | Origen ya existente; no se rediseñó. |
-| `game/src/main/kotlin/content/custom/xp/CustomXpPolicy.kt` | `CustomXpPolicy.modify` | Reutilizado sin cambios. |
-| `game/src/main/kotlin/content/custom/xp/CustomXpConfig.kt` | `CustomXpSnapshot.factor` | Reutiliza master, switch COMBAT, factor de origen y factor por skill. |
-| `game/src/main/resources/game.properties` | `custom.xp.*` | Permanece OFF por defecto y no fue modificado. |
+|                                                Ruta                                                |          Símbolo          |                                                           Resultado de auditoría                                                            |
+|----------------------------------------------------------------------------------------------------|---------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/Experience.kt` | `Experience.add`          | La política custom sólo se consulta para origen explícito; luego se aplican décimas, Bonus XP, tasa mundial y truncamiento. No se modificó. |
+| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/XpOrigin.kt`   | `XpOrigin.COMBAT`         | Origen ya existente; no se rediseñó.                                                                                                        |
+| `game/src/main/kotlin/content/custom/xp/CustomXpPolicy.kt`                                         | `CustomXpPolicy.modify`   | Reutilizado sin cambios.                                                                                                                    |
+| `game/src/main/kotlin/content/custom/xp/CustomXpConfig.kt`                                         | `CustomXpSnapshot.factor` | Reutiliza master, switch COMBAT, factor de origen y factor por skill.                                                                       |
+| `game/src/main/resources/game.properties`                                                          | `custom.xp.*`             | Permanece OFF por defecto y no fue modificado.                                                                                              |
 
 ### 4.2 Combate normal y familiares
 
@@ -74,19 +74,19 @@ Ruta: `game/src/main/kotlin/content/entity/player/combat/CombatExperience.kt`.
 
 `CombatExperience` recibe `CombatAttack` sólo cuando el daño es positivo. Sus fórmulas existentes permanecen intactas:
 
-| Tipo/estilo | XP base antes de bonus del objetivo |
-|---|---|
-| Cannon | Ranged `damage / 5.0`; sin Constitution |
-| Magic ofensiva | XP base del spell + `damage / 5.0` |
-| Magic defensiva | Magic base + `damage / 7.5`; Defence `damage / 10.0` |
-| Melee accurate | Attack `damage / 2.5` |
-| Melee aggressive | Strength `damage / 2.5` |
-| Melee controlled | Attack, Strength y Defence, cada una `damage / 7.5` |
-| Melee defensive | Defence `damage / 2.5` |
-| Dragonfire de jugador | Magic `damage / 7.5`; Defence `damage / 10.0` |
-| Ranged normal | Ranged `damage / 2.5` |
-| Ranged long range | Ranged y Defence, cada una `damage / 5.0` |
-| Constitution | `damage / 7.5`, salvo el cannon |
+|      Tipo/estilo      |         XP base antes de bonus del objetivo          |
+|-----------------------|------------------------------------------------------|
+| Cannon                | Ranged `damage / 5.0`; sin Constitution              |
+| Magic ofensiva        | XP base del spell + `damage / 5.0`                   |
+| Magic defensiva       | Magic base + `damage / 7.5`; Defence `damage / 10.0` |
+| Melee accurate        | Attack `damage / 2.5`                                |
+| Melee aggressive      | Strength `damage / 2.5`                              |
+| Melee controlled      | Attack, Strength y Defence, cada una `damage / 7.5`  |
+| Melee defensive       | Defence `damage / 2.5`                               |
+| Dragonfire de jugador | Magic `damage / 7.5`; Defence `damage / 10.0`        |
+| Ranged normal         | Ranged `damage / 2.5`                                |
+| Ranged long range     | Ranged y Defence, cada una `damage / 5.0`            |
+| Constitution          | `damage / 7.5`, salvo el cannon                      |
 
 Todos los caminos anteriores convergen en `CombatExperience.grant`. Allí se conserva:
 
@@ -129,12 +129,12 @@ Los 30 XP de Prayer sólo se conceden en el handler `npcDeath("ghast")` al kille
 
 ## 5. Call sites clasificados
 
-| Ruta | Símbolo/call site | Cambio |
-|---|---|---|
-| `game/src/main/kotlin/content/entity/player/combat/CombatExperience.kt` | `CombatExperience.grant` | `player.exp(skill, experience * calcBonus(target), XpOrigin.COMBAT)` |
-| `game/src/main/kotlin/content/entity/death/NPCDeath.kt` | `NPCDeath.slay` | `player.exp(Skill.Slayer, slayerExp, XpOrigin.COMBAT)` |
-| `game/src/main/kotlin/content/area/kharidian_desert/pollnivneach/dungeon/DesertSlayerBosses.kt` | handler `npcDespawn` | `killer.exp(Skill.Slayer, 1000.0, XpOrigin.COMBAT)` |
-| `game/src/main/kotlin/content/area/morytania/mort_myre_swamp/Ghast.kt` | handler `npcDeath("ghast")` | `killer.exp(Skill.Prayer, 30.0, XpOrigin.COMBAT)` |
+|                                              Ruta                                               |      Símbolo/call site      |                                Cambio                                |
+|-------------------------------------------------------------------------------------------------|-----------------------------|----------------------------------------------------------------------|
+| `game/src/main/kotlin/content/entity/player/combat/CombatExperience.kt`                         | `CombatExperience.grant`    | `player.exp(skill, experience * calcBonus(target), XpOrigin.COMBAT)` |
+| `game/src/main/kotlin/content/entity/death/NPCDeath.kt`                                         | `NPCDeath.slay`             | `player.exp(Skill.Slayer, slayerExp, XpOrigin.COMBAT)`               |
+| `game/src/main/kotlin/content/area/kharidian_desert/pollnivneach/dungeon/DesertSlayerBosses.kt` | handler `npcDespawn`        | `killer.exp(Skill.Slayer, 1000.0, XpOrigin.COMBAT)`                  |
+| `game/src/main/kotlin/content/area/morytania/mort_myre_swamp/Ghast.kt`                          | handler `npcDeath("ghast")` | `killer.exp(Skill.Prayer, 30.0, XpOrigin.COMBAT)`                    |
 
 No existen otras referencias de producción a `XpOrigin.COMBAT` al cerrar la fase.
 
@@ -185,14 +185,14 @@ custom.xp.skill.slayer=3.0
 
 Factores efectivos: Attack 3×, Strength 4×, Defence 2×, Constitution 2×, Ranged 4×, Magic 4×, Prayer por Ghast 4× y Slayer 6×.
 
-| Escenario | Resultado observado |
-|---|---|
-| Master OFF, COMBAT ON | 25.0 Attack base permanece 25.0 (`250` interno). |
-| Master ON, COMBAT OFF | 25.0 Attack base permanece 25.0 (`250` interno). |
-| Master y COMBAT ON | Se aplican factor COMBAT × factor de skill exactamente una vez. |
-| Otros orígenes | TRAINING, QUEST, LAMP, EVENT y UNKNOWN permanecen identidad con sólo COMBAT activo. |
-| Bonus y tasa mundial | `25 × 2 × 1.5 × 2 × 2 = 300 XP` (`3000` interno). |
-| Decimales | `25 × 1.5 × 0.33 = 12.375`; se conserva truncamiento a 12.3 XP (`123`). |
+|       Escenario       |                                 Resultado observado                                 |
+|-----------------------|-------------------------------------------------------------------------------------|
+| Master OFF, COMBAT ON | 25.0 Attack base permanece 25.0 (`250` interno).                                    |
+| Master ON, COMBAT OFF | 25.0 Attack base permanece 25.0 (`250` interno).                                    |
+| Master y COMBAT ON    | Se aplican factor COMBAT × factor de skill exactamente una vez.                     |
+| Otros orígenes        | TRAINING, QUEST, LAMP, EVENT y UNKNOWN permanecen identidad con sólo COMBAT activo. |
+| Bonus y tasa mundial  | `25 × 2 × 1.5 × 2 × 2 = 300 XP` (`3000` interno).                                   |
+| Decimales             | `25 × 1.5 × 0.33 = 12.375`; se conserva truncamiento a 12.3 XP (`123`).             |
 
 ## 9. Reparto de experiencia por estilo
 
@@ -277,11 +277,11 @@ Incluyó Custom XP, Slayer, familiares, Pollnivneach, Freaky Forester, NPC despa
 
 ### 11.3 Suites completas
 
-| Control | Tests | Fallos | Errores | Omitidos | Resultado |
-|---|---:|---:|---:|---:|---|
-| `:game:spotlessCheck` | — | — | — | — | Aprobado |
-| `:engine:test --rerun-tasks` | 1.444 | 0 | 0 | 3 | Aprobado; 16 tareas ejecutadas |
-| `:game:test` | 4.746 | 0 | 0 | 1 | Aprobado |
+|           Control            | Tests | Fallos | Errores | Omitidos |           Resultado            |
+|------------------------------|------:|-------:|--------:|---------:|--------------------------------|
+| `:game:spotlessCheck`        |     — |      — |       — |        — | Aprobado                       |
+| `:engine:test --rerun-tasks` | 1.444 |      0 |       0 |        3 | Aprobado; 16 tareas ejecutadas |
+| `:game:test`                 | 4.746 |      0 |       0 |        1 | Aprobado                       |
 
 Baseline 9B-3A: engine 1.444 y game 4.728. Engine no cambia. Game aumenta exactamente 18 por los 18 tests nuevos.
 
@@ -342,15 +342,15 @@ El documento `Fase-9C-1-QA-Funcional-Training.md` identifica expresamente sus re
 
 ## 14. Riesgos y limitaciones
 
-| Riesgo/limitación | Evaluación y decisión |
-|---|---|
-| Prayer por Ghast no es Prayer rutinaria | Se clasifica COMBAT por ser reward directo de kill y por la decisión explícita de 9A-2; huesos/ofrendas siguen sin migrar. |
-| Bosses usan `npcDespawn` | Se conserva la semántica existente; sólo se etiqueta la recompensa ya otorgada al killer. |
-| Especiales de familiar | Quedan cubiertos cuando emiten el `CombatAttack` normal; habilidades utilitarias no se clasifican. |
-| Magic híbrida | Sólo la Magic que atraviesa `CombatExperience` es COMBAT; teleports, alchemy y utilidad permanecen UNKNOWN/TRAINING pendiente. |
-| Compra Slayer | Permanece UNKNOWN deliberadamente hasta la fase EVENT; se prueba que COMBAT no la afecta. |
-| Cobertura manual COMBAT | No se inició servidor/cliente; la evidencia de esta fase es automatizada. |
-| Factores altos | La política existente permite hasta 100; esta fase no cambia límites ni máximos. |
+|            Riesgo/limitación            |                                                     Evaluación y decisión                                                      |
+|-----------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| Prayer por Ghast no es Prayer rutinaria | Se clasifica COMBAT por ser reward directo de kill y por la decisión explícita de 9A-2; huesos/ofrendas siguen sin migrar.     |
+| Bosses usan `npcDespawn`                | Se conserva la semántica existente; sólo se etiqueta la recompensa ya otorgada al killer.                                      |
+| Especiales de familiar                  | Quedan cubiertos cuando emiten el `CombatAttack` normal; habilidades utilitarias no se clasifican.                             |
+| Magic híbrida                           | Sólo la Magic que atraviesa `CombatExperience` es COMBAT; teleports, alchemy y utilidad permanecen UNKNOWN/TRAINING pendiente. |
+| Compra Slayer                           | Permanece UNKNOWN deliberadamente hasta la fase EVENT; se prueba que COMBAT no la afecta.                                      |
+| Cobertura manual COMBAT                 | No se inició servidor/cliente; la evidencia de esta fase es automatizada.                                                      |
+| Factores altos                          | La política existente permite hasta 100; esta fase no cambia límites ni máximos.                                               |
 
 ## 15. Rollback
 

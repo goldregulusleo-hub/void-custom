@@ -10,6 +10,7 @@ import world.gregs.voidps.engine.client.sendScript
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -145,7 +146,7 @@ class Wine : Script {
             0
         }
         if (processed > 0 && wine == "jug_of_wine") {
-            exp(Skill.Cooking, 200.0 * processed)
+            exp(Skill.Cooking, 200.0 * processed, XpOrigin.TRAINING)
         }
         return processed
     }

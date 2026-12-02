@@ -16,6 +16,7 @@ import world.gregs.voidps.engine.entity.character.player.Teleport
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.chat.noInterest
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -172,7 +173,7 @@ class WreckedGhostShip : Script {
         exactMoveDelay(opposite, startDelay = 47, delay = 59, direction = direction)
         runEnergy -= 500
         if (Level.success(levels.get(Skill.Agility), 5..255)) { // Success rate is unknown
-            exp(Skill.Agility, 10.0)
+            exp(Skill.Agility, 10.0, XpOrigin.TRAINING)
         } else {
             anim("fall_on_floor")
             sound("land_flatter")

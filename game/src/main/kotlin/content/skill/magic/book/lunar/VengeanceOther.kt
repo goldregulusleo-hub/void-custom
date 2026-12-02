@@ -14,6 +14,7 @@ import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.Players
 import world.gregs.voidps.engine.entity.character.player.chat.noAid
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.timer.epochSeconds
@@ -52,7 +53,7 @@ class VengeanceOther(
         anim("lunar_cast")
         target.gfx("vengeance_other")
         sound("vengeance_other")
-        exp(Skill.Magic, row.int("xp") / 10.0)
+        exp(Skill.Magic, row.int("xp") / 10.0, XpOrigin.TRAINING)
         target["vengeance"] = true
         start("vengeance_delay", row.int("delay_seconds"), epochSeconds())
     }

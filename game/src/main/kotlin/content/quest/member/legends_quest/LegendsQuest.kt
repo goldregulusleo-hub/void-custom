@@ -8,6 +8,7 @@ import world.gregs.voidps.engine.Script
 import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.inv.inventory
 import world.gregs.voidps.engine.inv.transact.TransactionError
@@ -63,7 +64,7 @@ class LegendsQuest : Script {
             TransactionError.None -> {
                 levels.drain(Skill.Prayer, 5 * count)
                 levels.drain(Skill.Magic, 5 * count)
-                exp(Skill.Magic, 5.0 * count)
+                exp(Skill.Magic, 5.0 * count, XpOrigin.TRAINING)
                 if (count == 1) {
                     message("You enchant a vial!")
                 } else {

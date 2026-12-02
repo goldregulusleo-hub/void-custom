@@ -2,6 +2,7 @@
 skill = "fletching"
 level = 11
 xp = 16.0
+xp_origin = "training"
 remove = [{ id = "bronze_bolts", amount = 10 }, { id = "opal_bolt_tips", amount = 10 }]
 add = [{ id = "opal_bolts", amount = 10 }]
 message = "You fletch 10 bolts."
@@ -12,6 +13,7 @@ maximum = 10
 skill = "fletching"
 level = 11
 xp = 24.0
+xp_origin = "training"
 remove = [{ id = "blurite_bolts", amount = 10 }, { id = "jade_bolt_tips", amount = 10 }]
 add = [{ id = "jade_bolts", amount = 10 }]
 message = "You fletch 10 bolts."
@@ -22,6 +24,7 @@ maximum = 10
 skill = "fletching"
 level = 39
 xp = 32.0
+xp_origin = "training"
 ticks = 2
 remove = [{ id = "iron_bolts", amount = 10 }, { id = "pearl_bolt_tips", amount = 10 }]
 add = [{ id = "pearl_bolts", amount = 10 }]
@@ -33,6 +36,7 @@ maximum = 10
 skill = "fletching"
 level = 48
 xp = 39.0
+xp_origin = "training"
 ticks = 2
 remove = [{ id = "steel_bolts", amount = 10 }, { id = "topaz_bolt_tips", amount = 10 }]
 add = [{ id = "topaz_bolts", amount = 10 }]
@@ -44,6 +48,7 @@ maximum = 10
 skill = "fletching"
 level = 56
 xp = 47.0
+xp_origin = "training"
 ticks = 0
 remove = [{ id = "mithril_bolts", amount = 10 }, { id = "sapphire_bolt_tips", amount = 10 }]
 add = [{ id = "sapphire_bolts", amount = 10 }]
@@ -55,6 +60,7 @@ maximum = 10
 skill = "fletching"
 level = 58
 xp = 55.0
+xp_origin = "training"
 ticks = 2
 remove = [{ id = "mithril_bolts", amount = 10 }, { id = "emerald_bolt_tips", amount = 10 }]
 add = [{ id = "emerald_bolts", amount = 10 }]
@@ -66,6 +72,7 @@ maximum = 10
 skill = "fletching"
 level = 63
 xp = 63.0
+xp_origin = "training"
 ticks = 2
 remove = [{ id = "adamant_bolts", amount = 10 }, { id = "ruby_bolt_tips", amount = 10 }]
 add = [{ id = "ruby_bolts", amount = 10 }]
@@ -77,6 +84,7 @@ maximum = 10
 skill = "fletching"
 level = 65
 xp = 70.0
+xp_origin = "training"
 ticks = 2
 remove = [{ id = "adamant_bolts", amount = 10 }, { id = "diamond_bolt_tips", amount = 10 }]
 add = [{ id = "diamond_bolts", amount = 10 }]
@@ -88,6 +96,7 @@ maximum = 10
 skill = "fletching"
 level = 71
 xp = 82.0
+xp_origin = "training"
 ticks = 2
 remove = [{ id = "runite_bolts", amount = 10 }, { id = "dragon_bolt_tips", amount = 10 }]
 add = [{ id = "dragon_bolts", amount = 10 }]
@@ -99,6 +108,7 @@ maximum = 10
 skill = "fletching"
 level = 32
 xp = 5.8
+xp_origin = "training"
 ticks = 3
 requires = ["chisel"]
 remove = ["kebbit_spike"]
@@ -111,6 +121,7 @@ maximum = 10
 skill = "fletching"
 level = 42
 xp = 7.9
+xp_origin = "training"
 ticks = 3
 requires = ["chisel"]
 remove = ["long_kebbit_spike"]
@@ -123,6 +134,7 @@ maximum = 10
 skill = "fletching"
 level = 59
 xp = 11.0
+xp_origin = "training"
 ticks = 2
 remove = ["mithril_grapple_tip", "mithril_bolts"]
 add = ["mithril_grapple_unf"]

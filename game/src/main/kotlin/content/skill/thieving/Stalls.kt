@@ -12,6 +12,7 @@ import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.inventoryFull
 import world.gregs.voidps.engine.entity.character.player.equip.equipped
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -86,7 +87,7 @@ class Stalls(val drops: DropTables) : Script {
             }
         }
         val exp: Double = def.getOrNull("exp") ?: return
-        exp(Skill.Thieving, exp)
+        exp(Skill.Thieving, exp, XpOrigin.TRAINING)
         val restock: Int = def.getOrNull("restock") ?: return
         target.replace(target.def["empty", "${target.id}_empty"], ticks = restock)
     }

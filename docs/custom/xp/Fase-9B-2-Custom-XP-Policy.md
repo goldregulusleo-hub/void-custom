@@ -39,15 +39,15 @@ Los criterios de 9B-2 se consideran cumplidos:
 
 ## 3. Baseline y protección Git
 
-| Elemento | Valor confirmado |
-|---|---|
-| Rama | `feature/custom-xp-policy` |
-| Commit inicial real | `fea9cc6c0174d3c424eb9d86353badab8325816c` |
-| Mensaje inicial | `docs(custom-xp): preserve architecture and hook reports` |
-| Merge de 9B-1 | `06761683e4803eb4514fda020cb289d07996bbf3` |
-| Referencia estable | `stable/2.12.0` |
-| Estado inicial | Limpio |
-| Commit de entrega | `ad3535f661225a701c8887c26f39ec853b06a1de` |
+|      Elemento       |                     Valor confirmado                      |
+|---------------------|-----------------------------------------------------------|
+| Rama                | `feature/custom-xp-policy`                                |
+| Commit inicial real | `fea9cc6c0174d3c424eb9d86353badab8325816c`                |
+| Mensaje inicial     | `docs(custom-xp): preserve architecture and hook reports` |
+| Merge de 9B-1       | `06761683e4803eb4514fda020cb289d07996bbf3`                |
+| Referencia estable  | `stable/2.12.0`                                           |
+| Estado inicial      | Limpio                                                    |
+| Commit de entrega   | `ad3535f661225a701c8887c26f39ec853b06a1de`                |
 
 El prompt indicaba el corto `fea9c6c0`; el repositorio contenía y verificó `fea9cc6c0174d3c424eb9d86353badab8325816c`. Se utilizó el estado real sin modificar la historia.
 
@@ -57,24 +57,24 @@ No se modificaron tags, remotos, protecciones ni ramas estables. No se realizó 
 
 ### Producción
 
-| Ruta | Tipo | Responsabilidad |
-|---|---|---|
-| `game/src/main/kotlin/content/custom/xp/CustomXpConfig.kt` | Nuevo | Validación, defaults, warnings limitados y snapshot inmutable. |
-| `game/src/main/kotlin/content/custom/xp/CustomXpPolicy.kt` | Nuevo | Implementación de `ExperienceModifier` y cálculo por origen/skill. |
-| `game/src/main/kotlin/content/custom/xp/CustomXpScript.kt` | Nuevo | Registro único de la política durante descubrimiento de scripts. |
-| `game/src/main/resources/game.properties` | Modificado | Defaults operativos OFF y tabla de las 25 skills. |
+|                                Ruta                                 |    Tipo    |                                     Responsabilidad                                      |
+|---------------------------------------------------------------------|------------|------------------------------------------------------------------------------------------|
+| `game/src/main/kotlin/content/custom/xp/CustomXpConfig.kt`          | Nuevo      | Validación, defaults, warnings limitados y snapshot inmutable.                           |
+| `game/src/main/kotlin/content/custom/xp/CustomXpPolicy.kt`          | Nuevo      | Implementación de `ExperienceModifier` y cálculo por origen/skill.                       |
+| `game/src/main/kotlin/content/custom/xp/CustomXpScript.kt`          | Nuevo      | Registro único de la política durante descubrimiento de scripts.                         |
+| `game/src/main/resources/game.properties`                           | Modificado | Defaults operativos OFF y tabla de las 25 skills.                                        |
 | `engine/src/main/kotlin/world/gregs/voidps/engine/data/Settings.kt` | Modificado | Vista read-only de nombres para detectar claves custom desconocidas sin releer archivos. |
 
 ### Pruebas
 
-| Ruta | Cobertura principal |
-|---|---|
-| `engine/src/test/kotlin/world/gregs/voidps/engine/data/SettingsTest.kt` | Verifica la nueva vista de nombres. |
-| `game/src/test/kotlin/content/custom/xp/CustomXpConfigTest.kt` | Defaults, 25 skills, seis categorías, inválidos, unknown keys, precedencia y snapshot sin hot reload. |
-| `game/src/test/kotlin/content/custom/xp/CustomXpPolicyTest.kt` | Identidad, categorías, factores menores/mayores y overflow. |
-| `game/src/test/kotlin/content/custom/xp/CustomXpIntegrationTest.kt` | Hook, truncamiento, Bonus XP, world rate, eventos, bloqueo e histórico. |
-| `game/src/test/kotlin/content/custom/xp/CustomXpScriptTest.kt` | Registro único y lifecycle. |
-| `game/src/test/kotlin/content/custom/xp/CustomXpWorldTest.kt` | Descubrimiento real de scripts y default OFF en mundo. |
+|                                  Ruta                                   |                                          Cobertura principal                                          |
+|-------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
+| `engine/src/test/kotlin/world/gregs/voidps/engine/data/SettingsTest.kt` | Verifica la nueva vista de nombres.                                                                   |
+| `game/src/test/kotlin/content/custom/xp/CustomXpConfigTest.kt`          | Defaults, 25 skills, seis categorías, inválidos, unknown keys, precedencia y snapshot sin hot reload. |
+| `game/src/test/kotlin/content/custom/xp/CustomXpPolicyTest.kt`          | Identidad, categorías, factores menores/mayores y overflow.                                           |
+| `game/src/test/kotlin/content/custom/xp/CustomXpIntegrationTest.kt`     | Hook, truncamiento, Bonus XP, world rate, eventos, bloqueo e histórico.                               |
+| `game/src/test/kotlin/content/custom/xp/CustomXpScriptTest.kt`          | Registro único y lifecycle.                                                                           |
+| `game/src/test/kotlin/content/custom/xp/CustomXpWorldTest.kt`           | Descubrimiento real de scripts y default OFF en mundo.                                                |
 
 No se modificaron `Experience.kt`, `ExperienceModifier.kt`, `XpOrigin.kt`, `Player`, `PlayerSave`, quests, Slayer, NPC, drops, TOML ni el cliente.
 
@@ -171,21 +171,21 @@ El identificador estable impide duplicados. `ExperienceModifiers` ya forma parte
 
 ### Master y orígenes
 
-| Clave | Default | Valores válidos | Efecto |
-|---|---:|---|---|
-| `custom.xp.enabled` | `false` | `true`, `false` | Master global. Ausente o inválido equivale a OFF. |
-| `custom.xp.source.training.enabled` | `false` | `true`, `false` | Habilita TRAINING. |
-| `custom.xp.source.training.factor` | `1.0` | `0.01..100.0` | Factor TRAINING. |
-| `custom.xp.source.combat.enabled` | `false` | `true`, `false` | Habilita COMBAT. |
-| `custom.xp.source.combat.factor` | `1.0` | `0.01..100.0` | Factor COMBAT. |
-| `custom.xp.source.quest.enabled` | `false` | `true`, `false` | Habilita QUEST. |
-| `custom.xp.source.quest.factor` | `1.0` | `0.01..100.0` | Factor QUEST. |
-| `custom.xp.source.lamp.enabled` | `false` | `true`, `false` | Habilita LAMP. |
-| `custom.xp.source.lamp.factor` | `1.0` | `0.01..100.0` | Factor LAMP. |
-| `custom.xp.source.event.enabled` | `false` | `true`, `false` | Habilita EVENT. |
-| `custom.xp.source.event.factor` | `1.0` | `0.01..100.0` | Factor EVENT. |
-| `custom.xp.source.assistance.enabled` | `false` | `true`, `false` | Habilita ASSISTANCE explícito futuro. |
-| `custom.xp.source.assistance.factor` | `1.0` | `0.01..100.0` | Factor ASSISTANCE. |
+|                 Clave                 | Default | Valores válidos |                      Efecto                       |
+|---------------------------------------|--------:|-----------------|---------------------------------------------------|
+| `custom.xp.enabled`                   | `false` | `true`, `false` | Master global. Ausente o inválido equivale a OFF. |
+| `custom.xp.source.training.enabled`   | `false` | `true`, `false` | Habilita TRAINING.                                |
+| `custom.xp.source.training.factor`    |   `1.0` | `0.01..100.0`   | Factor TRAINING.                                  |
+| `custom.xp.source.combat.enabled`     | `false` | `true`, `false` | Habilita COMBAT.                                  |
+| `custom.xp.source.combat.factor`      |   `1.0` | `0.01..100.0`   | Factor COMBAT.                                    |
+| `custom.xp.source.quest.enabled`      | `false` | `true`, `false` | Habilita QUEST.                                   |
+| `custom.xp.source.quest.factor`       |   `1.0` | `0.01..100.0`   | Factor QUEST.                                     |
+| `custom.xp.source.lamp.enabled`       | `false` | `true`, `false` | Habilita LAMP.                                    |
+| `custom.xp.source.lamp.factor`        |   `1.0` | `0.01..100.0`   | Factor LAMP.                                      |
+| `custom.xp.source.event.enabled`      | `false` | `true`, `false` | Habilita EVENT.                                   |
+| `custom.xp.source.event.factor`       |   `1.0` | `0.01..100.0`   | Factor EVENT.                                     |
+| `custom.xp.source.assistance.enabled` | `false` | `true`, `false` | Habilita ASSISTANCE explícito futuro.             |
+| `custom.xp.source.assistance.factor`  |   `1.0` | `0.01..100.0`   | Factor ASSISTANCE.                                |
 
 No existe configuración para `UNKNOWN`: siempre es identidad. Una clave `custom.xp.source.unknown.*` genera warning y se ignora.
 
@@ -193,32 +193,32 @@ No existe configuración para `UNKNOWN`: siempre es identidad. Una clave `custom
 
 Todas las claves son opcionales, tienen default `1.0` y aceptan doubles finitos dentro de `0.01..100.0`.
 
-| Skill Void | Clave |
-|---|---|
-| Attack | `custom.xp.skill.attack` |
-| Defence | `custom.xp.skill.defence` |
-| Strength | `custom.xp.skill.strength` |
-| Constitution | `custom.xp.skill.constitution` |
-| Ranged | `custom.xp.skill.ranged` |
-| Prayer | `custom.xp.skill.prayer` |
-| Magic | `custom.xp.skill.magic` |
-| Cooking | `custom.xp.skill.cooking` |
-| Woodcutting | `custom.xp.skill.woodcutting` |
-| Fletching | `custom.xp.skill.fletching` |
-| Fishing | `custom.xp.skill.fishing` |
-| Firemaking | `custom.xp.skill.firemaking` |
-| Crafting | `custom.xp.skill.crafting` |
-| Smithing | `custom.xp.skill.smithing` |
-| Mining | `custom.xp.skill.mining` |
-| Herblore | `custom.xp.skill.herblore` |
-| Agility | `custom.xp.skill.agility` |
-| Thieving | `custom.xp.skill.thieving` |
-| Slayer | `custom.xp.skill.slayer` |
-| Farming | `custom.xp.skill.farming` |
-| Runecrafting | `custom.xp.skill.runecrafting` |
-| Hunter | `custom.xp.skill.hunter` |
-| Construction | `custom.xp.skill.construction` |
-| Summoning | `custom.xp.skill.summoning` |
+|  Skill Void   |              Clave              |
+|---------------|---------------------------------|
+| Attack        | `custom.xp.skill.attack`        |
+| Defence       | `custom.xp.skill.defence`       |
+| Strength      | `custom.xp.skill.strength`      |
+| Constitution  | `custom.xp.skill.constitution`  |
+| Ranged        | `custom.xp.skill.ranged`        |
+| Prayer        | `custom.xp.skill.prayer`        |
+| Magic         | `custom.xp.skill.magic`         |
+| Cooking       | `custom.xp.skill.cooking`       |
+| Woodcutting   | `custom.xp.skill.woodcutting`   |
+| Fletching     | `custom.xp.skill.fletching`     |
+| Fishing       | `custom.xp.skill.fishing`       |
+| Firemaking    | `custom.xp.skill.firemaking`    |
+| Crafting      | `custom.xp.skill.crafting`      |
+| Smithing      | `custom.xp.skill.smithing`      |
+| Mining        | `custom.xp.skill.mining`        |
+| Herblore      | `custom.xp.skill.herblore`      |
+| Agility       | `custom.xp.skill.agility`       |
+| Thieving      | `custom.xp.skill.thieving`      |
+| Slayer        | `custom.xp.skill.slayer`        |
+| Farming       | `custom.xp.skill.farming`       |
+| Runecrafting  | `custom.xp.skill.runecrafting`  |
+| Hunter        | `custom.xp.skill.hunter`        |
+| Construction  | `custom.xp.skill.construction`  |
+| Summoning     | `custom.xp.skill.summoning`     |
 | Dungeoneering | `custom.xp.skill.dungeoneering` |
 
 `hitpoints` no es alias de `constitution` en esta versión; se advierte y se ignora.
@@ -260,46 +260,46 @@ El contrato v1 es **editar y reiniciar**. Cambiar `Settings` en memoria no modif
 
 ## 9. Ejemplos de cálculo
 
-| Escenario | Cálculo | Resultado |
-|---|---|---:|
-| Master OFF, base 10 | identidad | 10 XP |
-| TRAINING OFF, Attack 3x | identidad | 10 XP |
-| TRAINING 2x, Attack 1.5x, base 10 | `10 * 2 * 1.5` | 30 XP |
-| TRAINING 0.5x, Attack 0.5x, base 10 | `10 * 0.5 * 0.5` | 2.5 XP |
-| COMBAT 2x, Slayer 1.5x, base 10 | `10 * 2 * 1.5` | 30 XP |
-| UNKNOWN con cualquier configuración | identidad en hook | base original |
-| Skill bloqueada, ASSISTANCE 2x y Magic 3x | policy omitida | fórmula oficial |
+|                        Escenario                         |                  Cálculo                  |              Resultado |
+|----------------------------------------------------------|-------------------------------------------|-----------------------:|
+| Master OFF, base 10                                      | identidad                                 |                  10 XP |
+| TRAINING OFF, Attack 3x                                  | identidad                                 |                  10 XP |
+| TRAINING 2x, Attack 1.5x, base 10                        | `10 * 2 * 1.5`                            |                  30 XP |
+| TRAINING 0.5x, Attack 0.5x, base 10                      | `10 * 0.5 * 0.5`                          |                 2.5 XP |
+| COMBAT 2x, Slayer 1.5x, base 10                          | `10 * 2 * 1.5`                            |                  30 XP |
+| UNKNOWN con cualquier configuración                      | identidad en hook                         |          base original |
+| Skill bloqueada, ASSISTANCE 2x y Magic 3x                | policy omitida                            |        fórmula oficial |
 | Base 1.23, TRAINING 1.5, Attack 1.25, Bonus 2.7, world 2 | `trunc(1.23 * 1.5 * 1.25 * 10 * 2.7 * 2)` | 124 unidades = 12.4 XP |
 
 El último ejemplo prueba que no se redondea entre capas y que el truncamiento permanece en el mismo punto de Void.
 
 ## 10. Matriz de pruebas
 
-| Requisito | Evidencia |
-|---|---|
-| Master OFF | `CustomXpPolicyTest > Master off is identity` |
-| Master ausente | `CustomXpConfigTest > Empty configuration is safely disabled` |
-| Master inválido | `CustomXpConfigTest > Invalid flags default to off` |
-| Categoría OFF | `CustomXpPolicyTest > Disabled source is identity` |
-| Categoría ON e independiente | Tests de config y policy sobre los seis orígenes explícitos |
-| UNKNOWN | Test unitario de policy, test central y protección existente de 9B-1 |
-| 25 skills | Iteración sobre `Skill.entries`; confirma `Skill.count == 25` |
-| Skill override | Factores distintos para las 25 keys canónicas |
-| Source × skill | Casos 0.25x, 1.875x y 3x |
-| Factores menores/mayores que 1 | Policy tests |
-| Inválidos | Ocho clases de valor inválido, boundaries y unknown keys |
-| Decimales/truncamiento | Award 1.23 termina en 12.4 XP efectiva |
-| Bonus XP | `Experience.multiplier = 2.7` más `BonusExperience*Test` |
-| world rate | `world.experienceRate=2.0` dentro del test central |
-| Evento único | `Skills.exp` verificado exactamente una vez |
-| Skills bloqueadas | `Skills.blocked` exacto y sin factor custom |
-| Assistance | Caso explícito bloqueado más `RequestAssistTest` completo |
-| Registro/lifecycle | Duplicado rechazado, `Script.clear`, recarga exitosa |
-| Config ausente | Snapshot vacío seguro |
-| Config operativa | Defaults empaquetados sobreescritos mediante Settings |
-| Descubrimiento | WorldTest encuentra exactamente un `CustomXpScript` |
-| Sin hot reload | Snapshot conserva valor original hasta reconstrucción |
-| Histórico/save | XP anterior permanece; suites de PlayerSave/FileStorage pasan |
+|           Requisito            |                              Evidencia                               |
+|--------------------------------|----------------------------------------------------------------------|
+| Master OFF                     | `CustomXpPolicyTest > Master off is identity`                        |
+| Master ausente                 | `CustomXpConfigTest > Empty configuration is safely disabled`        |
+| Master inválido                | `CustomXpConfigTest > Invalid flags default to off`                  |
+| Categoría OFF                  | `CustomXpPolicyTest > Disabled source is identity`                   |
+| Categoría ON e independiente   | Tests de config y policy sobre los seis orígenes explícitos          |
+| UNKNOWN                        | Test unitario de policy, test central y protección existente de 9B-1 |
+| 25 skills                      | Iteración sobre `Skill.entries`; confirma `Skill.count == 25`        |
+| Skill override                 | Factores distintos para las 25 keys canónicas                        |
+| Source × skill                 | Casos 0.25x, 1.875x y 3x                                             |
+| Factores menores/mayores que 1 | Policy tests                                                         |
+| Inválidos                      | Ocho clases de valor inválido, boundaries y unknown keys             |
+| Decimales/truncamiento         | Award 1.23 termina en 12.4 XP efectiva                               |
+| Bonus XP                       | `Experience.multiplier = 2.7` más `BonusExperience*Test`             |
+| world rate                     | `world.experienceRate=2.0` dentro del test central                   |
+| Evento único                   | `Skills.exp` verificado exactamente una vez                          |
+| Skills bloqueadas              | `Skills.blocked` exacto y sin factor custom                          |
+| Assistance                     | Caso explícito bloqueado más `RequestAssistTest` completo            |
+| Registro/lifecycle             | Duplicado rechazado, `Script.clear`, recarga exitosa                 |
+| Config ausente                 | Snapshot vacío seguro                                                |
+| Config operativa               | Defaults empaquetados sobreescritos mediante Settings                |
+| Descubrimiento                 | WorldTest encuentra exactamente un `CustomXpScript`                  |
+| Sin hot reload                 | Snapshot conserva valor original hasta reconstrucción                |
+| Histórico/save                 | XP anterior permanece; suites de PlayerSave/FileStorage pasan        |
 
 ## 11. Comandos y resultados
 
@@ -328,8 +328,8 @@ Resultado: `BUILD SUCCESSFUL` en 2 min 15 s. La ejecución focalizada registrada
 Resultado: `BUILD SUCCESSFUL` en 1 min 18 s.
 
 | Módulo | Suites | Tests | Fallos | Errores | Omitidos |
-|---|---:|---:|---:|---:|---:|
-| engine | 210 | 1,444 | 0 | 0 | 3 |
+|--------|-------:|------:|-------:|--------:|---------:|
+| engine |    210 | 1,444 |      0 |       0 |        3 |
 
 Los tres omitidos pertenecen a `GameLoopTest` y ya están marcados como skipped: `Start game loop`, `Cancel job early` y `Exception in stage`.
 
@@ -342,8 +342,8 @@ Los tres omitidos pertenecen a `GameLoopTest` y ya están marcados como skipped:
 Resultado: `BUILD SUCCESSFUL` en 4 min.
 
 | Módulo | Suites | Tests | Fallos | Errores | Omitidos |
-|---|---:|---:|---:|---:|---:|
-| game | 526 | 4,715 | 0 | 0 | 1 |
+|--------|-------:|------:|-------:|--------:|---------:|
+| game   |    526 | 4,715 |      0 |       0 |        1 |
 
 El único omitido es `SpiritTreePatchTest > Rake farming patch`, preexistente y fuera del área modificada.
 
@@ -398,16 +398,16 @@ No se necesita migración, limpieza de saves ni cambios del cliente. No se recom
 
 Estado verificado después del commit:
 
-| Elemento | Estado final |
-|---|---|
-| Rama | `feature/custom-xp-policy` |
-| HEAD | `ad3535f661225a701c8887c26f39ec853b06a1de` |
-| Mensaje | `feat(game): add configurable custom XP policy` |
-| Padre | `fea9cc6c0174d3c424eb9d86353badab8325816c` |
-| Árbol seguido | Limpio (`git status --short` sin salida) |
-| Informe | Presente en `build/reports`; ignorado por `.gitignore:49` (`/build/`) |
-| Publicación | Sin push, PR o merge |
-| Remotos/tags | Sin modificaciones |
+|   Elemento    |                             Estado final                              |
+|---------------|-----------------------------------------------------------------------|
+| Rama          | `feature/custom-xp-policy`                                            |
+| HEAD          | `ad3535f661225a701c8887c26f39ec853b06a1de`                            |
+| Mensaje       | `feat(game): add configurable custom XP policy`                       |
+| Padre         | `fea9cc6c0174d3c424eb9d86353badab8325816c`                            |
+| Árbol seguido | Limpio (`git status --short` sin salida)                              |
+| Informe       | Presente en `build/reports`; ignorado por `.gitignore:49` (`/build/`) |
+| Publicación   | Sin push, PR o merge                                                  |
+| Remotos/tags  | Sin modificaciones                                                    |
 
 ## 16. Preparación para Fase 9B-3
 

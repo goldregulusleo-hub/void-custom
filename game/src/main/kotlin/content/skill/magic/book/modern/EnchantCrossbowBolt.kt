@@ -10,6 +10,7 @@ import world.gregs.voidps.engine.client.variable.start
 import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.character.sound
@@ -98,7 +99,7 @@ class EnchantCrossbowBolt : Script {
                 anim("enchanted_tipping")
                 gfx("enchanted_tipping")
                 sound("enchanted_tipping")
-                exp(Skill.Magic, Tables.int("spells.enchant_${type}_bolts.xp") / 10.0)
+                exp(Skill.Magic, Tables.int("spells.enchant_${type}_bolts.xp") / 10.0, XpOrigin.TRAINING)
                 start("action_delay", 1)
                 weakQueue("bolt_enchant", 3) {
                     enchant(type, repeat - 1)

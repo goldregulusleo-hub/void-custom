@@ -12,6 +12,7 @@ import world.gregs.voidps.engine.entity.character.player.equip.equipped
 import world.gregs.voidps.engine.entity.character.player.male
 import world.gregs.voidps.engine.entity.character.player.renderEmote
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -46,7 +47,7 @@ class ApeAtoll : Script {
                     delay()
                     sound("jump")
                     exactMoveDelay(Tile(2753, 2742))
-                    exp(Skill.Agility, 40.0)
+                    exp(Skill.Agility, 40.0, XpOrigin.TRAINING)
                     agilityCourse("ape_atoll")
                     agilityStage(1)
                 }
@@ -88,7 +89,7 @@ class ApeAtoll : Script {
                     sound("climbing_loop", repeat = 3)
                     delay(3)
                     tele(2753, 2742, 2)
-                    exp(Skill.Agility, 40.0)
+                    exp(Skill.Agility, 40.0, XpOrigin.TRAINING)
                     agilityStage(2)
                 }
                 // Failure
@@ -146,7 +147,7 @@ class ApeAtoll : Script {
                     sound("monkeybars_off", repeat = 5)
                     clearRenderEmote()
                     tele(2747, 2741, 0)
-                    exp(Skill.Agility, 40.0)
+                    exp(Skill.Agility, 40.0, XpOrigin.TRAINING)
                     agilityStage(3)
                 }
                 // Failure
@@ -197,7 +198,7 @@ class ApeAtoll : Script {
                     clearRenderEmote()
                     walkTo(Tile(2742, 2741))
                     delay()
-                    exp(Skill.Agility, 60.0)
+                    exp(Skill.Agility, 60.0, XpOrigin.TRAINING)
                     agilityStage(4)
                 }
                 // Failure
@@ -249,7 +250,7 @@ class ApeAtoll : Script {
                     target.anim("ape_atol_rope_swing")
                     exactMoveDelay(Tile(2756, 2731), 40, Direction.EAST)
                     sound("swing_across")
-                    exp(Skill.Agility, 100.0)
+                    exp(Skill.Agility, 100.0, XpOrigin.TRAINING)
                     agilityStage(5)
                 }
                 // Failure
@@ -306,10 +307,10 @@ class ApeAtoll : Script {
                     sound("land_flat")
                     delay()
                     clearRenderEmote()
-                    exp(Skill.Agility, 100.0)
+                    exp(Skill.Agility, 100.0, XpOrigin.TRAINING)
                     if (agilityStage == 5) {
                         agilityStage = 0
-                        exp(Skill.Agility, 200.0)
+                        exp(Skill.Agility, 200.0, XpOrigin.TRAINING)
                         inc("ape_atoll_course_laps")
                     }
                 }

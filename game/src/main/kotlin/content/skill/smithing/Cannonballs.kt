@@ -10,6 +10,7 @@ import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.chat.noInterest
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.character.sound
@@ -65,7 +66,7 @@ class Cannonballs : Script {
         }
         when (player.inventory.transaction.error) {
             TransactionError.None -> {
-                player.exp(Skill.Smithing, 25.6)
+                player.exp(Skill.Smithing, 25.6, XpOrigin.TRAINING)
                 player.weakQueue("cannonball_smelting", 3) {
                     smelt(player, target, id, amount - 1)
                 }

@@ -22,6 +22,7 @@ import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.chat.inventoryFull
 import world.gregs.voidps.engine.entity.character.player.equip.equipped
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.success
@@ -122,7 +123,7 @@ class Mining : Script {
                         ShootingStarHandler.extraOreHandler(this, item, xp)
                         val added = addOre(this, item, target)
                         if (added > 0 || item == "stardust") {
-                            exp(Skill.Mining, xp * added)
+                            exp(Skill.Mining, xp * added, if (item == "stardust") XpOrigin.UNKNOWN else XpOrigin.TRAINING)
                         }
                         if (added < 1 || deplete(target, ore)) {
                             clearAnim()

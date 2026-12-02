@@ -18,6 +18,7 @@ import world.gregs.voidps.engine.entity.character.mode.EmptyMode
 import world.gregs.voidps.engine.entity.character.move.tele
 import world.gregs.voidps.engine.entity.character.player.name
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.queue.queue
 
@@ -45,7 +46,7 @@ class TeleportOther : Script {
             anim("teleport_other")
             gfx("teleport_other_casting")
             areaSound("tele_other_cast", tile = tile, radius = 1)
-            exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0)
+            exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0, XpOrigin.TRAINING)
             start("action_delay", 3)
             val location = spell.removePrefix("teleother_")
             target.interfaces.sendText("teleport_other", "name", name)

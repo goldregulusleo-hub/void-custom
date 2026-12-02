@@ -9,6 +9,7 @@ import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.chat.noAid
 import world.gregs.voidps.engine.entity.character.player.name
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 
@@ -38,7 +39,7 @@ class HealOther : Script {
             sound("heal_other")
             target.gfx("heal_other")
             target.sound("heal_other_impact")
-            exp(Skill.Magic, Tables.int("spells.heal_other.xp") / 10.0)
+            exp(Skill.Magic, Tables.int("spells.heal_other.xp") / 10.0, XpOrigin.TRAINING)
             val restored = target.levels.restore(Skill.Constitution, amount)
             target.message("You have been healed by $name.")
             damage(restored, delay = 2)

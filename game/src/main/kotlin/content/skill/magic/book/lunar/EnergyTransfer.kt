@@ -13,6 +13,7 @@ import world.gregs.voidps.engine.client.variable.start
 import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.chat.noAid
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.type.random
@@ -49,7 +50,7 @@ class EnergyTransfer : Script {
             anim("lunar_cast")
             target.gfx("energy_transfer")
             sound("telekinetic_grab")
-            exp(Skill.Magic, Tables.int("spells.energy_transfer.xp") / 10.0)
+            exp(Skill.Magic, Tables.int("spells.energy_transfer.xp") / 10.0, XpOrigin.TRAINING)
             damage(random.nextInt(95, 100))
             specialAttackEnergy = 0
             target.specialAttackEnergy = MAX_SPECIAL_ATTACK

@@ -11,6 +11,7 @@ import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.Players
 import world.gregs.voidps.engine.entity.character.player.name
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.entity.item.Item
@@ -86,7 +87,7 @@ class PotionShare : Script {
                 player.start("action_delay", 2)
                 player.anim("lunar_cast_charge")
                 player.sound(spell)
-                player.exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0)
+                player.exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0, XpOrigin.TRAINING)
                 player.potionEffects(item.id)
                 for (other in nearby) {
                     other.gfx("pot_share")

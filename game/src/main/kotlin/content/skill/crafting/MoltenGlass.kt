@@ -7,6 +7,7 @@ import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.entity.obj.GameObject
@@ -64,7 +65,7 @@ class MoltenGlass : Script {
             }
             when (inventory.transaction.error) {
                 TransactionError.None -> {
-                    exp(Skill.Crafting, 20.0)
+                    exp(Skill.Crafting, 20.0, XpOrigin.TRAINING)
                     message("You heat the sand and soda ash in the furnace to make glass.", ChatType.Filter)
                     make(target, amount - 1)
                 }

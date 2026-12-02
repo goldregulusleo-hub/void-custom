@@ -10,6 +10,7 @@ import world.gregs.voidps.engine.entity.character.move.tele
 import world.gregs.voidps.engine.entity.character.npc.NPCs
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -32,7 +33,7 @@ class GnomeAdvanced : Script {
             message("... to an even higher platform.", ChatType.Filter)
             agilityStage(4)
             tele(tile.add(y = -1, level = 1))
-            exp(Skill.Agility, 25.0)
+            exp(Skill.Agility, 25.0, XpOrigin.TRAINING)
         }
 
         objectApproach("Run-across", "gnome_sign_post_advanced") {
@@ -50,7 +51,7 @@ class GnomeAdvanced : Script {
             }
             exactMoveDelay(Tile(2484, 3418, 3), if (success) 60 else 210, Direction.EAST)
             if (success) {
-                exp(Skill.Agility, 25.0)
+                exp(Skill.Agility, 25.0, XpOrigin.TRAINING)
             } else {
                 delay(3)
                 anim("gnome_wall_stand")
@@ -83,7 +84,7 @@ class GnomeAdvanced : Script {
             exactMoveDelay(tile.copy(y = 3432), 30, Direction.NORTH)
             delay(1)
             agilityStage(6)
-            exp(Skill.Agility, 25.0)
+            exp(Skill.Agility, 25.0, XpOrigin.TRAINING)
         }
 
         objectOperate("Jump-over", "gnome_barrier_advanced") {
@@ -96,9 +97,9 @@ class GnomeAdvanced : Script {
             if (agilityStage == 6) {
                 agilityStage = 0
                 inc("gnome_course_advanced_laps")
-                exp(Skill.Agility, 605.0)
+                exp(Skill.Agility, 605.0, XpOrigin.TRAINING)
             }
-            exp(Skill.Agility, 25.0)
+            exp(Skill.Agility, 25.0, XpOrigin.TRAINING)
         }
     }
 }

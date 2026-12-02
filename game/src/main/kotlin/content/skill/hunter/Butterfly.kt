@@ -9,6 +9,7 @@ import world.gregs.voidps.engine.data.definition.Rows
 import world.gregs.voidps.engine.entity.character.move.tele
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -61,7 +62,7 @@ class Butterfly : Script {
             target.tele(target.get<Tile>("spawn_tile")!!)
             target.softTimers.start("reveal_butterfly")
             if (net) {
-                exp(Skill.Hunter, butterfly.int("xp") / 10.0)
+                exp(Skill.Hunter, butterfly.int("xp") / 10.0, XpOrigin.TRAINING)
                 message("You manage to catch the butterfly and place it in a jar.")
                 return@npcOperate
             }
@@ -69,7 +70,7 @@ class Butterfly : Script {
                 bonus(target.id)
                 message("You catch and release the ruby harvest butterfly.")
             }
-            exp(Skill.Hunter, butterfly.int("xp_hands") / 10.0)
+            exp(Skill.Hunter, butterfly.int("xp_hands") / 10.0, XpOrigin.TRAINING)
         }
 
         npcTimerStart("reveal_butterfly") { TimeUnit.MINUTES.toTicks(Settings["hunter.butterfly.revealTicks", 2]) }

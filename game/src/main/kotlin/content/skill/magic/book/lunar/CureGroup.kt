@@ -9,6 +9,7 @@ import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.Players
 import world.gregs.voidps.engine.entity.character.player.name
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 
@@ -22,7 +23,7 @@ class CureGroup : Script {
             }
             anim("lunar_cast_group")
             sound(spell)
-            exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0)
+            exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0, XpOrigin.TRAINING)
             Players
                 .filter { other -> other.tile.within(tile, 1) && other.poisoned && get("accept_aid", true) }
                 .forEach { target ->

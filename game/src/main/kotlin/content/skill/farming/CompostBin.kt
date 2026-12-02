@@ -13,6 +13,7 @@ import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.chat.inventoryFull
 import world.gregs.voidps.engine.entity.character.player.chat.noInterest
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.entity.item.Item
@@ -143,7 +144,7 @@ class CompostBin : Script {
             if (!player.inventory.replace(slot, "bucket", type)) {
                 break
             }
-            player.exp(Skill.Farming, if (type == "supercompost") 8.5 else 4.5)
+            player.exp(Skill.Farming, if (type == "supercompost") 8.5 else 4.5, XpOrigin.TRAINING)
             player[variable] = if (i == 0) "empty" else "${type}_$i"
             if (i == 0) {
                 break
@@ -168,7 +169,7 @@ class CompostBin : Script {
             if (!player.inventory.add("rotten_tomato")) {
                 break
             }
-            player.exp(Skill.Farming, 4.5)
+            player.exp(Skill.Farming, 4.5, XpOrigin.TRAINING)
             player[variable] = if (i == 0) "empty" else "rotten_tomatoes_$i"
             if (i != 0) {
                 player.pause(3)

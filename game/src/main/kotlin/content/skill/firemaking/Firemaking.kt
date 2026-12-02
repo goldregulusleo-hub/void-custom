@@ -16,6 +16,7 @@ import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -105,7 +106,7 @@ class Firemaking : Script {
             fireLit = true
             player.start("action_delay", 4)
             player.message("The fire catches and the logs begin to burn.", ChatType.Filter)
-            player.exp(Skill.Firemaking, row.int("xp") / 10.0)
+            player.exp(Skill.Firemaking, row.int("xp") / 10.0, XpOrigin.TRAINING)
             spawnFire(player, floorItem.tile, row)
             break
         }

@@ -5,6 +5,7 @@ import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.data.definition.Rows
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.inv.inventory
@@ -43,7 +44,7 @@ class Darts : Script {
             }
 
             val totalExperience = (dart.int("xp") / 10.0) * actualAmount
-            exp(Skill.Fletching, totalExperience)
+            exp(Skill.Fletching, totalExperience, XpOrigin.TRAINING)
             message("You finish making $actualAmount darts.", ChatType.Game)
         }
     }

@@ -5,6 +5,7 @@ import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.entity.character.move.tele
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.obj.GameObject
@@ -50,7 +51,7 @@ class Pipes : Script {
         tele(target.tile.x, targetTile.y - direction.delta.y * 2)
         anim("climb_through_pipe", delay = 20)
         exactMoveDelay(targetTile, delay = 96, direction = direction)
-        exp(Skill.Agility, exp)
+        exp(Skill.Agility, exp, XpOrigin.TRAINING)
     }
 
     suspend fun Player.squeezeThroughHorizontal(target: GameObject, east: Int, middle: Int, west: Int, exp: Double) {
@@ -64,6 +65,6 @@ class Pipes : Script {
         tele(targetTile.x - direction.delta.x * 2, target.tile.y)
         anim("climb_through_pipe")
         exactMoveDelay(targetTile, delay = 96, direction = direction)
-        exp(Skill.Agility, exp)
+        exp(Skill.Agility, exp, XpOrigin.TRAINING)
     }
 }

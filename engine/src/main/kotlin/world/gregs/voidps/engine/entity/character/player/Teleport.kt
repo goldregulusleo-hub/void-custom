@@ -7,6 +7,7 @@ import world.gregs.voidps.engine.client.ui.closeInterfaces
 import world.gregs.voidps.engine.data.definition.Areas
 import world.gregs.voidps.engine.entity.character.move.tele
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.entity.obj.GameObject
@@ -169,7 +170,7 @@ interface Teleport {
                     return@strongQueue
                 }
                 player.steps.clear()
-                player.exp(Skill.Magic, xp)
+                player.exp(Skill.Magic, xp, XpOrigin.TRAINING)
                 if (sound) {
                     player.sound("teleport_$type")
                 }

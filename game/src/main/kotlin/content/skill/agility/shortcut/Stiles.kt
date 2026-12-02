@@ -5,6 +5,7 @@ import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.noInterest
 import world.gregs.voidps.engine.entity.character.player.chat.obstacle
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.obj.GameObject
@@ -65,7 +66,7 @@ class Stiles : Script {
                 return@objectOperate
             }
             climbStile(target, Direction.EAST)
-            exp(Skill.Agility, 0.5)
+            exp(Skill.Agility, 0.5, XpOrigin.TRAINING)
         }
 
         objectOperate("Squeeze-through", "mcgrubor_wood_railing") { (target) ->

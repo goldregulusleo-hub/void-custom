@@ -9,6 +9,7 @@ import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.equip.equipped
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.entity.obj.replace
@@ -77,7 +78,7 @@ class DesertHeat : Script {
                 return@objectOperate
             }
             sound("drink")
-            exp(Skill.Woodcutting, 10.0)
+            exp(Skill.Woodcutting, 10.0, XpOrigin.TRAINING)
             message("You top up your skin with water from the cactus.")
         }
     }

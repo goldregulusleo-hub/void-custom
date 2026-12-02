@@ -16,6 +16,7 @@ import world.gregs.voidps.engine.entity.character.player.chat.inventoryFull
 import world.gregs.voidps.engine.entity.character.player.chat.noInterest
 import world.gregs.voidps.engine.entity.character.player.equip.equipped
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -140,7 +141,7 @@ class Cooking : Script {
         }
         sound("cook")
         val xp = row.int("xp") / 10.0
-        exp(Skill.Cooking, if (cooked) xp else 0.0)
+        exp(Skill.Cooking, if (cooked) xp else 0.0, XpOrigin.TRAINING)
         val message = row.string(if (cooked) "cooked_message" else "burnt_message")
         if (message.isNotEmpty()) {
             message(message, ChatType.Filter)

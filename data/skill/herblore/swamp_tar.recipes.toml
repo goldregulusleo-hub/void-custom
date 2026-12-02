@@ -2,6 +2,7 @@
 skill = "herblore"
 level = 19
 xp = 30.0
+xp_origin = "training"
 ticks = 3
 requires = ["pestle_and_mortar"]
 remove = [{ id = "clean_guam" }, { id = "swamp_tar", amount = 15 }]
@@ -13,6 +14,7 @@ message = "You mix the guam leaf into the swamp tar."
 skill = "herblore"
 level = 31
 xp = 42.5
+xp_origin = "training"
 ticks = 3
 requires = ["pestle_and_mortar"]
 remove = [{ id = "clean_marrentill" }, { id = "swamp_tar", amount = 15 }]
@@ -24,6 +26,7 @@ message = "You mix the marrentill leaf into the swamp tar."
 skill = "herblore"
 level = 39
 xp = 55.0
+xp_origin = "training"
 ticks = 3
 requires = ["pestle_and_mortar"]
 remove = [{ id = "clean_tarromin" }, { id = "swamp_tar", amount = 15 }]
@@ -35,6 +38,7 @@ message = "You mix the tarromin leaf into the swamp tar."
 skill = "herblore"
 level = 44
 xp = 72.5
+xp_origin = "training"
 ticks = 3
 requires = ["pestle_and_mortar"]
 remove = [{ id = "clean_harralander" }, { id = "swamp_tar", amount = 15 }]

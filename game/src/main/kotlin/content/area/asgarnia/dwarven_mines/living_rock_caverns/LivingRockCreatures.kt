@@ -14,6 +14,7 @@ import world.gregs.voidps.engine.entity.character.mode.EmptyMode
 import world.gregs.voidps.engine.entity.character.npc.NPC
 import world.gregs.voidps.engine.entity.character.npc.NPCs
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.inv.add
@@ -65,7 +66,7 @@ class LivingRockCreatures : Script {
             if (inventory.add("living_minerals", amount)) {
                 target.clear("minerals")
                 clearAnim()
-                exp(Skill.Mining, 25.0)
+                exp(Skill.Mining, 25.0, XpOrigin.TRAINING)
                 message("You manage to mine some minerals.") // TODO proper message
                 target.anim("${target.id}_fade")
                 delay(2)

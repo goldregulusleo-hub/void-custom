@@ -39,6 +39,7 @@ import world.gregs.voidps.engine.entity.character.move.tele
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.buildingMode
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.item.Item
@@ -259,7 +260,7 @@ class FurnitureCreation : Script {
             return
         }
         anim("construction_build")
-        exp(Skill.Construction, row.int("xp") / 10.0)
+        exp(Skill.Construction, row.int("xp") / 10.0, XpOrigin.TRAINING)
     }
 
     private suspend fun Player.build(target: GameObject, furniture: String) {
@@ -332,7 +333,7 @@ class FurnitureCreation : Script {
             moveToEdge()
         }
         if (!freeBuild && !packed) {
-            exp(Skill.Construction, row.int("xp") / 10.0)
+            exp(Skill.Construction, row.int("xp") / 10.0, XpOrigin.TRAINING)
         }
     }
 

@@ -12,6 +12,7 @@ import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.clearRenderEmote
 import world.gregs.voidps.engine.entity.character.player.renderEmote
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -54,7 +55,7 @@ class WildernessCourse : Script {
                 walkOverDelay(gateTile)
             }
             message("You skillfully balance across the ridge...", ChatType.Filter)
-            exp(Skill.Agility, 15.0)
+            exp(Skill.Agility, 15.0, XpOrigin.TRAINING)
             agilityCourse("wilderness")
         }
 
@@ -83,7 +84,7 @@ class WildernessCourse : Script {
                 walkOverDelay(Tile(2998, 3916))
             }
             message("You skillfully balance across the ridge...", ChatType.Filter)
-            exp(Skill.Agility, 15.0)
+            exp(Skill.Agility, 15.0, XpOrigin.TRAINING)
         }
 
         objectOperate("Squeeze-through", "wilderness_obstacle_pipe") { (target) ->
@@ -100,7 +101,7 @@ class WildernessCourse : Script {
             delay()
             anim("climb_through_pipe", delay = 30)
             exactMoveDelay(Tile(3004, 3950), startDelay = 30, delay = 96, direction = Direction.NORTH)
-            exp(Skill.Agility, 12.5)
+            exp(Skill.Agility, 12.5, XpOrigin.TRAINING)
             agilityStage(1)
         }
 
@@ -115,7 +116,7 @@ class WildernessCourse : Script {
             delay()
             if (success) {
                 exactMoveDelay(tile.copy(y = 3958), 60, Direction.NORTH)
-                exp(Skill.Agility, 20.0)
+                exp(Skill.Agility, 20.0, XpOrigin.TRAINING)
                 message("You skillfully swing across.", ChatType.Filter)
             } else {
                 exactMoveDelay(tile.copy(y = 3957), 50, Direction.NORTH)
@@ -151,7 +152,7 @@ class WildernessCourse : Script {
                 }
             }
             message("...You safely cross to the other side.", ChatType.Filter)
-            exp(Skill.Agility, 20.0)
+            exp(Skill.Agility, 20.0, XpOrigin.TRAINING)
             agilityStage(3)
         }
 
@@ -166,7 +167,7 @@ class WildernessCourse : Script {
                 message("You skillfully edge across the gap.", type = ChatType.Filter)
                 clearRenderEmote()
                 delay()
-                exp(Skill.Agility, 20.0)
+                exp(Skill.Agility, 20.0, XpOrigin.TRAINING)
                 agilityStage(4)
             } else {
                 walkOverDelay(target.tile)
@@ -197,7 +198,7 @@ class WildernessCourse : Script {
             message("You reach the top.", type = ChatType.Filter)
             if (agilityStage == 4) {
                 agilityStage = 0
-                exp(Skill.Agility, 499.0)
+                exp(Skill.Agility, 499.0, XpOrigin.TRAINING)
                 inc("wilderness_course_laps")
             }
         }

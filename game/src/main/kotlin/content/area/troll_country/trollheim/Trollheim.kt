@@ -5,6 +5,7 @@ import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.entity.character.player.clearRenderEmote
 import world.gregs.voidps.engine.entity.character.player.renderEmote
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.type.Direction
@@ -20,13 +21,13 @@ class Trollheim : Script {
                 anim("human_climbing_down")
                 val target = Tile(2903, 3680)
                 exactMoveDelay(target, 120, direction = Direction.WEST)
-                exp(Skill.Agility, 1.0)
+                exp(Skill.Agility, 1.0, XpOrigin.TRAINING)
             } else if (target.tile.equals(2902, 3680)) {
                 val target = Tile(2900, 3680)
                 renderEmote("climbing")
                 walkOverDelay(target)
                 clearRenderEmote()
-                exp(Skill.Agility, 8.0)
+                exp(Skill.Agility, 8.0, XpOrigin.TRAINING)
             }
         }
 
@@ -36,24 +37,24 @@ class Trollheim : Script {
                 if (tile.x >= target.tile.x) {
                     anim("rocks_climb_down")
                     exactMoveDelay(target.tile.copy(x = 2884), 50, direction = Direction.EAST)
-                    exp(Skill.Agility, 1.0)
+                    exp(Skill.Agility, 1.0, XpOrigin.TRAINING)
                     clearAnim()
                 } else {
                     renderEmote("climbing")
                     walkOverDelay(target.tile.copy(x = 2886))
-                    exp(Skill.Agility, 8.0)
+                    exp(Skill.Agility, 8.0, XpOrigin.TRAINING)
                     clearRenderEmote()
                 }
             } else if (target.tile.equals(2887, 3661)) {
                 if (tile.y >= target.tile.y) {
                     anim("rocks_climb_down", delay = 15)
                     exactMoveDelay(target.tile.addY(-1), 50, direction = Direction.NORTH)
-                    exp(Skill.Agility, 1.0)
+                    exp(Skill.Agility, 1.0, XpOrigin.TRAINING)
                     clearAnim()
                 } else {
                     renderEmote("climbing")
                     walkOverDelay(target.tile.addY(1))
-                    exp(Skill.Agility, 1.0)
+                    exp(Skill.Agility, 1.0, XpOrigin.TRAINING)
                     clearRenderEmote()
                 }
             }
@@ -65,24 +66,24 @@ class Trollheim : Script {
                 if (tile.x >= target.tile.x) {
                     anim("rocks_climb_down")
                     exactMoveDelay(target.tile.addX(-1), 50, direction = Direction.EAST)
-                    exp(Skill.Agility, 1.0)
+                    exp(Skill.Agility, 1.0, XpOrigin.TRAINING)
                     clearAnim()
                 } else {
                     renderEmote("climbing")
                     walkOverDelay(target.tile.addX(1))
-                    exp(Skill.Agility, 8.0)
+                    exp(Skill.Agility, 8.0, XpOrigin.TRAINING)
                     clearRenderEmote()
                 }
             } else if (target.tile.equals(2888, 3661)) {
                 if (tile.y >= target.tile.y) {
                     anim("rocks_climb_down", delay = 15)
                     exactMoveDelay(target.tile.addY(-1), 50, direction = Direction.NORTH)
-                    exp(Skill.Agility, 1.0)
+                    exp(Skill.Agility, 1.0, XpOrigin.TRAINING)
                     clearAnim()
                 } else {
                     renderEmote("climbing")
                     walkOverDelay(target.tile.addY(1))
-                    exp(Skill.Agility, 1.0)
+                    exp(Skill.Agility, 1.0, XpOrigin.TRAINING)
                     clearRenderEmote()
                 }
             }
@@ -95,7 +96,7 @@ class Trollheim : Script {
                 exactMoveDelay(target.tile, 40, direction = Direction.WEST)
                 anim("human_climbing_down", delay = 10)
                 exactMoveDelay(Tile(2909, 3684), 120, direction = Direction.SOUTH)
-                exp(Skill.Agility, 8.0)
+                exp(Skill.Agility, 8.0, XpOrigin.TRAINING)
                 face(Direction.SOUTH)
                 clearAnim()
             } else if (target.tile.equals(2909, 3683)) {
@@ -105,7 +106,7 @@ class Trollheim : Script {
                 delay()
                 renderEmote("climbing")
                 walkOverDelay(Tile(2907, 3682))
-                exp(Skill.Agility, 8.0)
+                exp(Skill.Agility, 8.0, XpOrigin.TRAINING)
                 clearRenderEmote()
             }
         }
@@ -138,7 +139,7 @@ class Trollheim : Script {
                 walkOverDelay(target.tile.addY(2))
                 clearRenderEmote()
             }
-            exp(Skill.Agility, 8.0)
+            exp(Skill.Agility, 8.0, XpOrigin.TRAINING)
         }
 
         objectOperate("Climb", "trollheim_rocks_easy") { (target) ->
@@ -156,7 +157,7 @@ class Trollheim : Script {
                 walkOverDelay(target.tile.addX(2))
                 clearRenderEmote()
             }
-            exp(Skill.Agility, 8.0)
+            exp(Skill.Agility, 8.0, XpOrigin.TRAINING)
         }
     }
 

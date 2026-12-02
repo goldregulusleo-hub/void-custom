@@ -7,6 +7,7 @@ import world.gregs.voidps.engine.client.variable.hasClock
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.chat.inventoryFull
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.character.sound
@@ -89,7 +90,7 @@ class TrapChests(val tables: DropTables) : Script {
             delay(1)
             message("You find treasure inside!", ChatType.Filter)
             val exp: Double = target.def.getOrNull("exp") ?: return@objectOperate
-            exp(Skill.Thieving, exp)
+            exp(Skill.Thieving, exp, XpOrigin.TRAINING)
             val restock: Int = target.def.getOrNull("restock") ?: return@objectOperate
             target.replace("${name}_empty", ticks = restock)
         }

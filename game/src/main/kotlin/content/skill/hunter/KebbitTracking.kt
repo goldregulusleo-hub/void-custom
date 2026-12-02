@@ -7,6 +7,7 @@ import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.equip.equipped
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.character.sound
@@ -238,7 +239,7 @@ class KebbitTracking : Script {
             message("You don't have enough inventory space.")
             return
         }
-        exp(Skill.Hunter, row.int("xp") / 10.0)
+        exp(Skill.Hunter, row.int("xp") / 10.0, XpOrigin.TRAINING)
         clearTrail(this)
         message("You've caught a ${kebbit.replace('_', ' ')}!")
     }

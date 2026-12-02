@@ -4,6 +4,7 @@ import world.gregs.voidps.engine.Script
 import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.hasMax
 import world.gregs.voidps.engine.inv.inventory
@@ -36,7 +37,7 @@ class SpiritShieldBlessing : Script {
             return
         }
         anim("altar_pray")
-        exp(Skill.Prayer, 1500.0)
+        exp(Skill.Prayer, 1500.0, XpOrigin.TRAINING)
         message("You bless the spirit shield.")
     }
 

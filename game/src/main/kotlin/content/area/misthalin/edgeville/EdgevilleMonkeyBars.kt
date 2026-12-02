@@ -5,6 +5,7 @@ import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.entity.character.player.clearRenderEmote
 import world.gregs.voidps.engine.entity.character.player.renderEmote
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.character.sound
@@ -36,7 +37,7 @@ class EdgevilleMonkeyBars : Script {
             clearRenderEmote()
             anim("jump_from_monkey_bars")
             sound("monkeybars_off")
-            exp(Skill.Agility, 20.0)
+            exp(Skill.Agility, 20.0, XpOrigin.TRAINING)
         }
     }
 }

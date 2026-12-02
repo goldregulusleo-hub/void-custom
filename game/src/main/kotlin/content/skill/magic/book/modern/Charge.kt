@@ -9,6 +9,7 @@ import world.gregs.voidps.engine.client.variable.remaining
 import world.gregs.voidps.engine.client.variable.start
 import world.gregs.voidps.engine.data.definition.Rows
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.timer.TICKS
@@ -30,7 +31,7 @@ class Charge : Script {
             val row = Rows.get("spells.$spell")
             anim(spell)
             sound(spell)
-            exp(Skill.Magic, row.int("xp") / 10.0)
+            exp(Skill.Magic, row.int("xp") / 10.0, XpOrigin.TRAINING)
             start("charge", row.int("effect_ticks"))
             start("charge_delay", row.int("delay_ticks"))
         }

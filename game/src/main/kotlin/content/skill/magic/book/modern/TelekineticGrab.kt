@@ -16,6 +16,7 @@ import world.gregs.voidps.engine.entity.character.areaSound
 import world.gregs.voidps.engine.entity.character.npc.NPC
 import world.gregs.voidps.engine.entity.character.player.chat.inventoryFull
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.event.AuditLog
@@ -54,7 +55,7 @@ class TelekineticGrab : Script {
             anim("tele_grab_cast")
             gfx("tele_grab_cast")
             sound("tele_grab_cast")
-            exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0)
+            exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0, XpOrigin.TRAINING)
 
             val height = if (Collisions.check(floorItem.tile, BLOCKED)) 384 else 0
             val clientTicks = shoot("tele_grab_travel", floorItem.tile, endHeight = height / ShootProjectile.HEIGHT_UNIT)

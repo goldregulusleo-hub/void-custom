@@ -7,6 +7,7 @@ import world.gregs.voidps.engine.entity.character.move.tele
 import world.gregs.voidps.engine.entity.character.player.Teleport
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -53,7 +54,7 @@ class Zanaris : Script {
                 anim("spear_trap_walk_${if (direction == Direction.SOUTH) "right" else "left"}")
                 exactMoveDelay(target.tile.add(direction), startDelay = 28, delay = 124, direction = direction)
                 sound("squeeze_out")
-                exp(Skill.Agility, 10.0)
+                exp(Skill.Agility, 10.0, XpOrigin.TRAINING)
             } else {
                 val direction = if (tile.y < target.tile.y) {
                     Direction.NORTH
@@ -79,7 +80,7 @@ class Zanaris : Script {
                 sound("male_defend_2")
                 directHit(20)
                 directHit(20)
-                exp(Skill.Agility, 6.0)
+                exp(Skill.Agility, 6.0, XpOrigin.TRAINING)
                 exactMoveDelay(target.tile.add(direction), startDelay = 10, delay = 20, direction = direction)
             }
         }

@@ -10,6 +10,7 @@ import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.inventoryFull
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.obj.GameObject
@@ -95,7 +96,7 @@ class HouseFurniture : Script {
         val level = levels.get(Skill.Firemaking)
         target.replace(row.obj("lit"), ticks = if (ticks == 0) -1 else ticks + level + random.nextInt(level))
         anim(row.string("anim"))
-        exp(Skill.Firemaking, row.int("xp") / 10.0)
+        exp(Skill.Firemaking, row.int("xp") / 10.0, XpOrigin.TRAINING)
     }
 
     private suspend fun Player.take(items: List<String>, title: String? = null) {

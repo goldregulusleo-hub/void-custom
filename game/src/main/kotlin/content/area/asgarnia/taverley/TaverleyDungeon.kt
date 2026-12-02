@@ -10,6 +10,7 @@ import world.gregs.voidps.engine.entity.character.npc.NPCs
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.noInterest
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.obj.GameObjects
@@ -53,7 +54,7 @@ class TaverleyDungeon : Script {
             delay(1)
             anim("climb_through_pipe")
             delay(2)
-            exp(Skill.Agility, 10.0)
+            exp(Skill.Agility, 10.0, XpOrigin.TRAINING)
         }
     }
 

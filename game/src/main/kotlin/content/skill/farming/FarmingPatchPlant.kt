@@ -8,6 +8,7 @@ import world.gregs.voidps.engine.entity.character.mode.interact.ItemOnObjectInte
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.character.sound
@@ -103,7 +104,7 @@ class FarmingPatchPlant : Script {
         // Growth is otherwise only kicked off by raking or composting, which leaves a crop
         // planted into an already clear patch never growing at all.
         player.timers.startIfAbsent("farming_tick")
-        player.exp(Skill.Farming, item.def["farming_xp", 0.0])
+        player.exp(Skill.Farming, item.def["farming_xp", 0.0], XpOrigin.TRAINING)
     }
 
     private fun hasSpiritTree(player: Player): Boolean = !player["farming_spirit_tree_patch_port_sarim", "weeds_3"].startsWith("weeds") ||

@@ -6,6 +6,7 @@ import world.gregs.voidps.engine.Script
 import world.gregs.voidps.engine.client.message
 import world.gregs.voidps.engine.data.Settings
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -34,7 +35,7 @@ class FremennikSlayerDungeon : Script {
             exactMoveDelay(target.tile.addX(direction.delta.x * 4), direction = direction)
             message("You climb your way through the narrow crevice.")
             // https://youtu.be/KrTaJcIfaT0?t=2
-            exp(Skill.Agility, 7.5) // https://youtu.be/DQx_Dmc12O4?t=30
+            exp(Skill.Agility, 7.5, XpOrigin.TRAINING) // https://youtu.be/DQx_Dmc12O4?t=30
         }
 
         objectOperate("Jump-across", "slayer_dungeon_chasm") { (target) ->
@@ -62,7 +63,7 @@ class FremennikSlayerDungeon : Script {
                 directHit(random.nextInt(70, 90)) // TODO proper values
                 message("You land badly and take some damage.")
             }
-            exp(Skill.Agility, 5.0)
+            exp(Skill.Agility, 5.0, XpOrigin.TRAINING)
         }
     }
 }

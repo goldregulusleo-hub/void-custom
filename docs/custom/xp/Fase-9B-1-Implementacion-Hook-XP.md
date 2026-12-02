@@ -29,14 +29,14 @@ No se modificaron call sites de contenido, misiones, Slayer, TOML, configuració
 
 ## 2. Rama y commit inicial
 
-| Elemento | Valor confirmado |
-|---|---|
-| Rama estable de origen | `stable/2.12.0` |
-| Tag de referencia | `custom-v0.3.0` |
-| Commit inicial | `8eab928e435d8657443cb26d71e43b33aee67314` |
-| Rama de trabajo | `feature/xp-origin-hook` |
-| Estado inicial | Árbol limpio |
-| Commit de entrega | `457c8a1af00ab7cfa36de0c1121c9ff05b1e102f` |
+|        Elemento        |              Valor confirmado              |
+|------------------------|--------------------------------------------|
+| Rama estable de origen | `stable/2.12.0`                            |
+| Tag de referencia      | `custom-v0.3.0`                            |
+| Commit inicial         | `8eab928e435d8657443cb26d71e43b33aee67314` |
+| Rama de trabajo        | `feature/xp-origin-hook`                   |
+| Estado inicial         | Árbol limpio                               |
+| Commit de entrega      | `457c8a1af00ab7cfa36de0c1121c9ff05b1e102f` |
 
 La rama se creó directamente desde el commit inicial confirmado. No se modificaron tags, ramas estables ni remotos.
 
@@ -77,19 +77,19 @@ No se creó un módulo Gradle ni un framework genérico de plugins. Tampoco se c
 
 ### Archivos creados
 
-| Ruta | Propósito |
-|---|---|
-| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/XpOrigin.kt` | Enum de orígenes admitidos. |
-| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/ExperienceModifier.kt` | Contrato funcional y registro determinista. |
+|                                                      Ruta                                                      |                          Propósito                           |
+|----------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------|
+| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/XpOrigin.kt`               | Enum de orígenes admitidos.                                  |
+| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/ExperienceModifier.kt`     | Contrato funcional y registro determinista.                  |
 | `engine/src/test/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/ExperienceModifierTest.kt` | Pruebas del contrato, compatibilidad, lifecycle y seguridad. |
-| `build/reports/Fase-9B-1-Implementacion-Hook-XP.md` | Este informe; permanece ignorado por Git bajo `build/`. |
+| `build/reports/Fase-9B-1-Implementacion-Hook-XP.md`                                                            | Este informe; permanece ignorado por Git bajo `build/`.      |
 
 ### Archivos upstream modificados
 
-| Ruta | Cambio mínimo | Justificación |
-|---|---|---|
-| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/Experience.kt` | Overloads y una llamada al registro en el camino no bloqueado. | Es el único punto real común de concesión de XP. Conservar aquí el hook evita modificar 308 call sites y evita duplicar eventos. |
-| `engine/src/main/kotlin/world/gregs/voidps/engine/Script.kt` | Una importación y `ExperienceModifiers` en `Script.interfaces`. | `Script.clear()` ya es el lifecycle central que limpia APIs estáticas; integrarlo evita fugas y duplicados entre cargas y pruebas. |
+|                                                Ruta                                                |                          Cambio mínimo                          |                                                           Justificación                                                            |
+|----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|
+| `engine/src/main/kotlin/world/gregs/voidps/engine/entity/character/player/skill/exp/Experience.kt` | Overloads y una llamada al registro en el camino no bloqueado.  | Es el único punto real común de concesión de XP. Conservar aquí el hook evita modificar 308 call sites y evita duplicar eventos.   |
+| `engine/src/main/kotlin/world/gregs/voidps/engine/Script.kt`                                       | Una importación y `ExperienceModifiers` en `Script.interfaces`. | `Script.clear()` ya es el lifecycle central que limpia APIs estáticas; integrarlo evita fugas y duplicados entre cargas y pruebas. |
 
 No se modificó `Experience.set`, la clase `Player`, `PlayerSave`, definiciones TOML, contenido de quests ni configuración.
 
@@ -211,8 +211,8 @@ Comando exacto:
 Resultado: `BUILD SUCCESSFUL` en 1 min 25 s.
 
 | Suites | Pruebas | Fallos | Errores | Omitidas |
-|---:|---:|---:|---:|---:|
-| 210 | 1,443 | 0 | 0 | 3 |
+|-------:|--------:|-------:|--------:|---------:|
+|    210 |   1,443 |      0 |       0 |        3 |
 
 Las tres omitidas pertenecen a `GameLoopTest`: `Start game loop`, `Cancel job early` y `Exception in stage`. Ya están marcadas como skipped por la suite; no son fallos introducidos por esta fase.
 
@@ -227,8 +227,8 @@ Comando exacto:
 Resultado: `BUILD SUCCESSFUL` en 3 min 47 s.
 
 | Suites | Pruebas | Fallos | Errores | Omitidas |
-|---:|---:|---:|---:|---:|
-| 521 | 4,693 | 0 | 0 | 1 |
+|-------:|--------:|-------:|--------:|---------:|
+|    521 |   4,693 |      0 |       0 |        1 |
 
 La prueba omitida es `SpiritTreePatchTest > Rake farming patch`, ya marcada como skipped. No pertenece al área modificada.
 
@@ -246,23 +246,23 @@ No hubo warnings nuevos emitidos por los archivos de 9B-1.
 
 ## 9. Cobertura de criterios de aceptación
 
-| Criterio | Evidencia | Estado |
-|---|---|---|
-| Compila correctamente | Suites focalizadas y completas compilaron. | Cumplido |
-| Origen explícito | Enum y overloads probados. | Cumplido |
-| Firmas antiguas compatibles | Reflexión verifica ambos descriptores JVM. | Cumplido |
-| Identidad sin política | Todos los orígenes y llamadas antiguas probados. | Cumplido |
-| Enteros, decimales y truncamiento | Tests existentes más award `1.25`. | Cumplido |
-| Cero y negativos | `ExperienceTableTest` completo. | Cumplido |
-| Tasa global y Bonus XP | Tests engine y Bonus XP de game. | Cumplido |
-| Skills bloqueadas y Assistance | Test unitario del bypass más `RequestAssistTest`. | Cumplido |
-| Máximo de XP | `ExperienceTableTest`. | Cumplido |
-| Evento único y sin level-up duplicado | `Skills.exp` exactamente una vez y suites `LevelUp*`. | Cumplido |
-| Registro y limpieza | Duplicados, orden, unregister, close y `Script.clear`. | Cumplido |
-| PlayerSave compatible | Ningún campo persistido nuevo; pruebas de save/account/storage pasan. | Cumplido |
-| Fallback seguro | Exception y resultados inválidos vuelven a base; Error se propaga. | Cumplido |
-| Servidor principal intacto | No se accedió ni modificó su directorio. | Cumplido |
-| Diferencia localizada | Dos archivos nuevos de producción y dos upstream modificados mínimamente. | Cumplido |
+|               Criterio                |                                 Evidencia                                 |  Estado  |
+|---------------------------------------|---------------------------------------------------------------------------|----------|
+| Compila correctamente                 | Suites focalizadas y completas compilaron.                                | Cumplido |
+| Origen explícito                      | Enum y overloads probados.                                                | Cumplido |
+| Firmas antiguas compatibles           | Reflexión verifica ambos descriptores JVM.                                | Cumplido |
+| Identidad sin política                | Todos los orígenes y llamadas antiguas probados.                          | Cumplido |
+| Enteros, decimales y truncamiento     | Tests existentes más award `1.25`.                                        | Cumplido |
+| Cero y negativos                      | `ExperienceTableTest` completo.                                           | Cumplido |
+| Tasa global y Bonus XP                | Tests engine y Bonus XP de game.                                          | Cumplido |
+| Skills bloqueadas y Assistance        | Test unitario del bypass más `RequestAssistTest`.                         | Cumplido |
+| Máximo de XP                          | `ExperienceTableTest`.                                                    | Cumplido |
+| Evento único y sin level-up duplicado | `Skills.exp` exactamente una vez y suites `LevelUp*`.                     | Cumplido |
+| Registro y limpieza                   | Duplicados, orden, unregister, close y `Script.clear`.                    | Cumplido |
+| PlayerSave compatible                 | Ningún campo persistido nuevo; pruebas de save/account/storage pasan.     | Cumplido |
+| Fallback seguro                       | Exception y resultados inválidos vuelven a base; Error se propaga.        | Cumplido |
+| Servidor principal intacto            | No se accedió ni modificó su directorio.                                  | Cumplido |
+| Diferencia localizada                 | Dos archivos nuevos de producción y dos upstream modificados mínimamente. | Cumplido |
 
 ## 10. Persistencia y aislamiento
 
@@ -296,16 +296,16 @@ No se recomienda usar `git reset --hard`, porque no es necesario y podría elimi
 
 Estado verificado después de crear el commit local:
 
-| Elemento | Estado final |
-|---|---|
-| Rama | `feature/xp-origin-hook` |
-| HEAD | `457c8a1af00ab7cfa36de0c1121c9ff05b1e102f` |
-| Mensaje | `feat(engine): add XP origin extension hook` |
-| Base inmediata de la fase | `8eab928e435d8657443cb26d71e43b33aee67314` |
-| Árbol de archivos seguidos | Limpio (`git status --short` sin salida) |
-| Informe | Presente bajo `build/reports`; ignorado por `.gitignore:49` (`/build/`) |
-| Publicación | Sin push, PR o merge |
-| Remotos y tags | Sin modificaciones |
+|          Elemento          |                              Estado final                               |
+|----------------------------|-------------------------------------------------------------------------|
+| Rama                       | `feature/xp-origin-hook`                                                |
+| HEAD                       | `457c8a1af00ab7cfa36de0c1121c9ff05b1e102f`                              |
+| Mensaje                    | `feat(engine): add XP origin extension hook`                            |
+| Base inmediata de la fase  | `8eab928e435d8657443cb26d71e43b33aee67314`                              |
+| Árbol de archivos seguidos | Limpio (`git status --short` sin salida)                                |
+| Informe                    | Presente bajo `build/reports`; ignorado por `.gitignore:49` (`/build/`) |
+| Publicación                | Sin push, PR o merge                                                    |
+| Remotos y tags             | Sin modificaciones                                                      |
 
 ## 14. Recomendación para Fase 9B-2
 

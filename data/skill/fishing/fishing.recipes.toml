@@ -2,6 +2,7 @@
 skill = "crafting"
 level = 52
 xp = 83.0
+xp_origin = "training"
 remove = ["unfinished_net", "bronze_wire"]
 add = ["seaweed_net"]
 ticks = 2

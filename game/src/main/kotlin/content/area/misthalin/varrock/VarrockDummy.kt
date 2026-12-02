@@ -10,6 +10,7 @@ import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.npc.NPC
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.obj.GameObject
 import world.gregs.voidps.engine.entity.obj.GameObjects
@@ -47,7 +48,7 @@ class VarrockDummy : Script {
                 target.anim("dummy_hit")
                 message("You hit the dummy.")
                 if (canLearn) {
-                    exp(Skill.Attack, 5.0)
+                    exp(Skill.Attack, 5.0, XpOrigin.TRAINING)
                 } else {
                     delay(1)
                     message("There is nothing more you can learn from hitting a dummy.")

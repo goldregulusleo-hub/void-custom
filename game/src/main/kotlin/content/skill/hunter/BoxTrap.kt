@@ -18,6 +18,7 @@ import world.gregs.voidps.engine.entity.character.player.Players
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.chat.noInterest
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -194,7 +195,7 @@ class BoxTrap : Script {
         collapse(npc, target)
         message("You dismantle the trap.", ChatType.Filter)
         if (creature != null) {
-            exp(Skill.Hunter, creature.int("xp") / 10.0)
+            exp(Skill.Hunter, creature.int("xp") / 10.0, XpOrigin.TRAINING)
             message("You've caught a ${creature.rowId.toLowerSpaceCase()}!", ChatType.Filter)
         }
     }

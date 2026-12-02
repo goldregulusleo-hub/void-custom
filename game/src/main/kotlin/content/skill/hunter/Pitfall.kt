@@ -18,6 +18,7 @@ import world.gregs.voidps.engine.entity.character.npc.NPC
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.character.sound
@@ -178,7 +179,7 @@ class Pitfall : Script {
                 // TODO lerp chance of replacing tatty with full fur
                 inventory.add(item)
             }
-            exp(Skill.Hunter, creature.int("xp") / 10.0)
+            exp(Skill.Hunter, creature.int("xp") / 10.0, XpOrigin.TRAINING)
         }
     }
 }

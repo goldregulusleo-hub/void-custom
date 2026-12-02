@@ -10,6 +10,7 @@ import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.equip.equipped
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Interpolation
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
@@ -146,7 +147,7 @@ class Furnace : Script {
                     var removed = 1
                     if (success) {
                         val xp = row.int("xp") / 10.0
-                        player.exp(Skill.Smithing, goldXp(player, id, xp))
+                        player.exp(Skill.Smithing, goldXp(player, id, xp), XpOrigin.TRAINING)
                         player.message("You retrieve a bar of ${id.removeSuffix("_bar")}.")
                         val doubleBar = amount - 1 > 0 && varrockArmour(player, target, id, items, xp)
                         if (ringOfForging) {
@@ -193,7 +194,7 @@ class Furnace : Script {
                 remove(items)
                 add(id)
             }
-            player.exp(Skill.Smithing, xp)
+            player.exp(Skill.Smithing, xp, XpOrigin.TRAINING)
             player.message("The magic of the Varrock armour enables you to smelt 2 bars at the same time.")
             return true
         }

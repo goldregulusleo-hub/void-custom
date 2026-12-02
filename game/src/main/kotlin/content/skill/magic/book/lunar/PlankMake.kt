@@ -8,6 +8,7 @@ import world.gregs.voidps.engine.client.variable.start
 import world.gregs.voidps.engine.data.definition.Rows
 import world.gregs.voidps.engine.data.definition.Tables
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.sound
 import world.gregs.voidps.engine.inv.inventory
@@ -46,7 +47,7 @@ class PlankMake : Script {
                     anim("plank_make")
                     gfx(spell)
                     sound(spell)
-                    exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0)
+                    exp(Skill.Magic, Tables.int("spells.$spell.xp") / 10.0, XpOrigin.TRAINING)
                 }
                 is TransactionError.Deficient -> {
                     if (!inventory.contains("coins", cost)) {

@@ -9,6 +9,7 @@ import world.gregs.voidps.engine.entity.character.npc.NPC
 import world.gregs.voidps.engine.entity.character.player.Player
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.success
@@ -48,7 +49,7 @@ class DesertPhoenix : Script {
             sound("pick")
             addOrDrop("phoenix_feather")
             message("You grab a tail-feather.", ChatType.Filter)
-            exp(Skill.Thieving, 26.0)
+            exp(Skill.Thieving, 26.0, XpOrigin.TRAINING)
             return
         }
         target.say("Squawk!")

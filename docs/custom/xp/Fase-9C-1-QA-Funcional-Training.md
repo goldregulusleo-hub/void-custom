@@ -22,12 +22,12 @@ La fecha exacta de la ejecución manual no fue suministrada. El registro se vers
 
 ## 3. Configuración ON utilizada
 
-| Capa | Factor |
-|---|---:|
-| Origen `TRAINING` | 2× |
-| Woodcutting | 3× |
-| Fishing | 4× |
-| Tasa mundial | 1× |
+|       Capa        | Factor |
+|-------------------|-------:|
+| Origen `TRAINING` |     2× |
+| Woodcutting       |     3× |
+| Fishing           |     4× |
+| Tasa mundial      |     1× |
 
 Factores efectivos esperados:
 
@@ -36,13 +36,13 @@ Factores efectivos esperados:
 
 ## 4. Resultados reportados
 
-| Escenario | Acción observada | Resultado reportado | Evaluación |
-|---|---|---|---|
-| Woodcutting OFF | Cortar 2 Yew logs | `2 × 175 = 350 XP` | Coincide con XP oficial. |
-| Fishing OFF | Pescar 2 Sharks | `2 × 110 = 220 XP` | Coincide con XP oficial. |
-| Woodcutting ON | Cortar 1 Yew log | `175 × 6 = 1.050 XP` | Coincide con TRAINING 2× y Woodcutting 3×. |
-| Fishing ON | Pescar 1 Shark | `110 × 8 = 880 XP` | Coincide con TRAINING 2× y Fishing 4×. |
-| Reversión OFF | Volver a desactivar Custom XP | Woodcutting y Fishing volvieron a conceder la XP original | Confirma reversibilidad operativa reportada. |
+|    Escenario    |       Acción observada        |                    Resultado reportado                    |                  Evaluación                  |
+|-----------------|-------------------------------|-----------------------------------------------------------|----------------------------------------------|
+| Woodcutting OFF | Cortar 2 Yew logs             | `2 × 175 = 350 XP`                                        | Coincide con XP oficial.                     |
+| Fishing OFF     | Pescar 2 Sharks               | `2 × 110 = 220 XP`                                        | Coincide con XP oficial.                     |
+| Woodcutting ON  | Cortar 1 Yew log              | `175 × 6 = 1.050 XP`                                      | Coincide con TRAINING 2× y Woodcutting 3×.   |
+| Fishing ON      | Pescar 1 Shark                | `110 × 8 = 880 XP`                                        | Coincide con TRAINING 2× y Fishing 4×.       |
+| Reversión OFF   | Volver a desactivar Custom XP | Woodcutting y Fishing volvieron a conceder la XP original | Confirma reversibilidad operativa reportada. |
 
 ## 5. Conclusión del QA reportado
 

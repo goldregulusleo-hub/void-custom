@@ -7,6 +7,7 @@ import world.gregs.voidps.engine.entity.character.move.tele
 import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.chat.inventoryFull
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level
 import world.gregs.voidps.engine.entity.character.sound
@@ -39,7 +40,7 @@ class Entrana : Script {
                 inventoryFull()
                 return@objectOperate
             }
-            exp(Skill.Thieving, 20.0)
+            exp(Skill.Thieving, 20.0, XpOrigin.TRAINING)
             sound("pick")
             anim("take")
             message("You steal a candle.", ChatType.Filter)

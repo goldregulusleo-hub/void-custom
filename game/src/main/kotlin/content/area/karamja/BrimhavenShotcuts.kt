@@ -7,6 +7,7 @@ import world.gregs.voidps.engine.entity.character.player.chat.ChatType
 import world.gregs.voidps.engine.entity.character.player.clearRenderEmote
 import world.gregs.voidps.engine.entity.character.player.renderEmote
 import world.gregs.voidps.engine.entity.character.player.skill.Skill
+import world.gregs.voidps.engine.entity.character.player.skill.exp.XpOrigin
 import world.gregs.voidps.engine.entity.character.player.skill.exp.exp
 import world.gregs.voidps.engine.entity.character.player.skill.level.Level.has
 import world.gregs.voidps.engine.entity.obj.GameObject
@@ -28,7 +29,7 @@ class BrimhavenShotcuts : Script {
             anim("rope_swing")
             target.anim("swing_rope")
             exactMoveDelay(Tile(2704, 3209), startDelay = 45, delay = 70, direction = Direction.WEST)
-            exp(Skill.Agility, 3.0)
+            exp(Skill.Agility, 3.0, XpOrigin.TRAINING)
             message("You skillfully swing across.", ChatType.Filter)
         }
 
@@ -42,7 +43,7 @@ class BrimhavenShotcuts : Script {
             anim("rope_swing")
             target.anim("swing_rope")
             exactMoveDelay(Tile(2709, 3205), startDelay = 45, delay = 70, direction = Direction.EAST)
-            exp(Skill.Agility, 3.0)
+            exp(Skill.Agility, 3.0, XpOrigin.TRAINING)
             message("You skillfully swing across.", ChatType.Filter)
         }
 
@@ -59,7 +60,7 @@ class BrimhavenShotcuts : Script {
                 face(direction)
                 delay()
             }
-            exp(Skill.Agility, 7.5)
+            exp(Skill.Agility, 7.5, XpOrigin.TRAINING)
             message("... You safely cross to the other side.", ChatType.Filter)
         }
 
@@ -73,7 +74,7 @@ class BrimhavenShotcuts : Script {
                 face(direction)
                 delay()
             }
-            exp(Skill.Agility, 7.5)
+            exp(Skill.Agility, 7.5, XpOrigin.TRAINING)
             message("... You safely cross to the other side.", ChatType.Filter)
         }
 
@@ -96,7 +97,7 @@ class BrimhavenShotcuts : Script {
         walkOverDelay(target.tile)
         walkOverDelay(target.tile.copy(targetX))
         clearRenderEmote()
-        exp(Skill.Agility, exp)
+        exp(Skill.Agility, exp, XpOrigin.TRAINING)
         message("... and make it safely to the other side.", ChatType.Filter)
     }
 }
